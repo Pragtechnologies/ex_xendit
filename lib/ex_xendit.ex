@@ -57,6 +57,7 @@ defmodule ExXendit do
     |> fee_rule(headers)
     |> idempotency_key(headers)
     |> x_api_version(headers)
+    |> api_version(headers)
   end
 
   defp parse_url(url, nil), do: url
@@ -114,6 +115,15 @@ defmodule ExXendit do
 
   defp x_api_version(req, _), do: req
 
+  defp api_version(req, %{api_version: value}) do
+    req
+    |> Req.Request.put_headers([
+      {"api-version", value}
+    ])
+  end
+
+  defp api_version(req, _), do: req
+
   @typedoc """
   Headers used in Xendit
 
@@ -123,6 +133,8 @@ defmodule ExXendit do
     * `:with_split_rule` - Split Rule ID that you would like to apply to this eWallet charge  
 
     * `:idempotency_key` - 	A unique key to prevent processing duplicate requests. Can be your reference_id or any GUID. Must be unique across development & production environments.  
+
+    * `:api_version` - Sets the `api-version` header (e.g. "2025-06-06" for the Foreign Exchange API).  
 
     * `:x_api_version` - 	Value of this must be "2019-05-01". Used in credit card refunds. 
   """
