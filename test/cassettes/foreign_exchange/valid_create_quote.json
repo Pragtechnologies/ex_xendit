@@ -1,0 +1,24 @@
+[
+  {
+    "request": {
+      "body": "{\"destination_currency\":\"PHP\",\"reference_id\":\"fx-quote-test-1\",\"source_amount\":10000,\"source_currency\":\"USD\",\"type\":\"CONVERSION\"}",
+      "headers": {
+        "Content-Type": "application/json",
+        "api-version": "2025-06-06"
+      },
+      "method": "post",
+      "options": [],
+      "request_body": "",
+      "url": "https://api.xendit.co/quotes"
+    },
+    "response": {
+      "binary": false,
+      "body": "{\"quote_id\":\"qo-7c4d2e1f-a8b9-4f3e-9d6c-5a1b2c3d4e5f\",\"reference_id\":\"fx-quote-test-1\",\"source_currency\":\"USD\",\"source_amount\":10000,\"destination_currency\":\"PHP\",\"destination_amount\":581234,\"fx_rate\":58.1234,\"type\":\"CONVERSION\",\"created\":\"2026-08-06T09:15:00Z\",\"updated\":\"2026-08-06T09:15:00Z\",\"expires\":\"2026-08-06T09:15:30Z\"}",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "status_code": 200,
+      "type": "ok"
+    }
+  }
+]

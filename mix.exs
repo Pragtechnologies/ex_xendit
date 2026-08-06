@@ -1,7 +1,7 @@
 defmodule ExXendit.MixProject do
   use Mix.Project
 
-  @version "0.1.9"
+  @version "0.1.10"
   @name "ExXendit"
   @organization "pragtechnologies"
   @description "Elixir library for Xendit based on https://developers.xendit.co/api-reference"
@@ -9,7 +9,7 @@ defmodule ExXendit.MixProject do
 
   @deps [
     {:finch, "~> 0.16"},
-    {:req, "~> 0.4.0"},
+    {:req, "~> 0.4 or ~> 1.0"},
     {:exvcr, "~> 0.14", only: :test},
     {:ex_doc, "~> 0.27", only: :dev, runtime: false},
     {:excoveralls, "~> 0.10", only: :test},
