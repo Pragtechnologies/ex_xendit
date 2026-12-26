@@ -1,0 +1,52 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"amount\":4999,\"currency\":\"PHP\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"description\":\"WP033 monthly plan\",\"failed_cycle_action\":\"STOP\",\"payment_tokens\":[{\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"rank\":1}],\"reference_id\":\"wp033-plan-1\",\"schedule\":{\"interval\":\"MONTH\",\"interval_count\":1,\"anchor_date\":\"2027-02-01T00:00:00Z\"}}",
+      "url": "https://api.xendit.co/recurring/plans",
+      "headers": {
+        "api-version": "2026-01-01",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp033-plan-1",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"repl_eeda636a-b270-4ab4-be2e-9a21461b77fb\",\"reference_id\":\"wp033-plan-1\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"failed_cycle_action\":\"STOP\",\"recurring_cycle_count\":0,\"country\":\"PH\",\"currency\":\"PHP\",\"amount\":4999,\"status\":\"ACTIVE\",\"created\":\"2026-12-26T11:24:47.347Z\",\"updated\":\"2026-12-26T11:24:47.347Z\",\"payment_tokens\":[{\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"rank\":1}],\"schedule\":{\"interval\":\"MONTH\",\"interval_count\":1,\"total_recurrence\":null,\"anchor_date\":\"2027-02-01T00:00:00Z\",\"retry_interval\":null,\"retry_interval_count\":null,\"total_retry\":null,\"failed_attempt_notifications\":[],\"created\":\"2026-12-26T11:24:47.347Z\",\"updated\":\"2026-12-26T11:24:47.347Z\"},\"immediate_payment\":false,\"locale\":\"en\",\"notification_channels\":[],\"metadata\":null,\"description\":\"WP033 monthly plan\",\"items\":null,\"payment_link_for_failed_attempt\":false,\"failure_code\":null,\"payment_session_id\":null}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:24:47 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "928",
+        "connection": "keep-alive",
+        "content-security-policy": "block-all-mixed-content;default-src 'self';base-uri 'self';font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "etag": "W/\"3a0-X7sKAxZy3AQEfDl6gRp0h1Kze74\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa3ff000000002d12e54f5f4ff12e",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "361",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "content-security-policy-report-only": "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=rHqprORJhOv.8PW2VYIge58J1VmYLTO6x8U272_nD.c-1798284286.9534633-1.0.1.1-rQseOlsvzhiCvVMQaMGDconQ4votAxyC418xVnQa3tgujVJrDxndOs1r9kHsjvW7Ey3PbbYebITFNFPSFiHtyFJtzcgR4AitrqdSnwkBwTeyu7vFRXsjtdj9gdWop40oTK3537M8XeQ1xFWpG1LE_Q5iZwk6b6bE5yJklQeT8XA; report-to cf-csp-endpoint",
+        "cf-cache-status": "DYNAMIC",
+        "report-to": "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=rHqprORJhOv.8PW2VYIge58J1VmYLTO6x8U272_nD.c-1798284286.9534633-1.0.1.1-rQseOlsvzhiCvVMQaMGDconQ4votAxyC418xVnQa3tgujVJrDxndOs1r9kHsjvW7Ey3PbbYebITFNFPSFiHtyFJtzcgR4AitrqdSnwkBwTeyu7vFRXsjtdj9gdWop40oTK3537M8XeQ1xFWpG1LE_Q5iZwk6b6bE5yJklQeT8XA\"}]}",
+        "reporting-endpoints": "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=rHqprORJhOv.8PW2VYIge58J1VmYLTO6x8U272_nD.c-1798284286.9534633-1.0.1.1-rQseOlsvzhiCvVMQaMGDconQ4votAxyC418xVnQa3tgujVJrDxndOs1r9kHsjvW7Ey3PbbYebITFNFPSFiHtyFJtzcgR4AitrqdSnwkBwTeyu7vFRXsjtdj9gdWop40oTK3537M8XeQ1xFWpG1LE_Q5iZwk6b6bE5yJklQeT8XA\"",
+        "cf-ray": "a6ffb8997f35b185-HEL"
+      },
+      "status_code": 202
+    }
+  }
+]

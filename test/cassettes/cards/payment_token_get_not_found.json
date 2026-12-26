@@ -1,0 +1,51 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/payment_tokens/pt-00000000-0000-4000-8000-000000000001",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"error_code\":\"DATA_NOT_FOUND\",\"message\":\"No payment method found matching the provided ID\"}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:18:19 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "92",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"5c-5ry1AeyhfJJAPzTKTr6JviGXyKk\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa27b000000001e63d351da7e7d69",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "44",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffaf20a8485ffb-HEL"
+      },
+      "status_code": 404
+    }
+  }
+]

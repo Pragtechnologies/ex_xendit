@@ -121,13 +121,85 @@ ExXendit.PaymentRequest.create(params, "order-1001-attempt-1",
 )
 ```
 
+## Cards, saved cards and subscriptions
+
+A card number never reaches your server: the customer enters it on Xendit's
+hosted page or in Xendit Components, through a session. The library refuses
+any request that carries one (`CARD_DATA_NOT_ALLOWED`).
+
+```elixir
+# 1. A card payment that also saves the card.
+{:ok, session} =
+  ExXendit.Session.create(
+    %{
+      reference_id: "order-1001",
+      session_type: "PAY",
+      mode: "PAYMENT_LINK",          # or "COMPONENTS" with components_configuration
+      currency: "PHP",
+      country: "PH",
+      amount: 125_000,               # integer minor units
+      customer_id: "cust-...",
+      allowed_payment_channels: ["CARDS"],
+      allow_save_payment_method: "FORCED",
+      success_return_url: "https://example.com/pay/success",
+      cancel_return_url: "https://example.com/pay/cancel"
+    },
+    "order-1001-session-1"
+  )
+
+session.payment_link_url
+#=> send the customer there; 3DS happens on Xendit's side
+
+# 2. After the payment_session.completed webhook, read the session again.
+{:ok, session} = ExXendit.Session.get(session.id)
+{:ok, token} = ExXendit.PaymentToken.get(session.payment_token_id)
+token.card.masked_number
+
+# 3. Charge the saved card later.
+ExXendit.PaymentRequest.create(
+  %{
+    reference_id: "order-1002",
+    payment_token_id: token.id,
+    country: "PH",
+    currency: "PHP",
+    amount: 125_000,
+    channel_properties: %{card_on_file_type: "MERCHANT_UNSCHEDULED", transaction_sequence: "SUBSEQUENT"}
+  },
+  "order-1002-attempt-1"
+)
+
+# 4. A monthly plan on the saved card (Subscriptions, api-version 2026-01-01).
+{:ok, plan} =
+  ExXendit.Subscription.create(
+    %{
+      reference_id: "clinic-1001-network",
+      customer_id: "cust-...",
+      currency: "PHP",
+      amount: 499_900,
+      schedule: %{interval: "MONTH", interval_count: 1, anchor_date: "2027-01-01T00:00:00Z"},
+      payment_tokens: [%{payment_token_id: token.id, rank: 1}],
+      failed_cycle_action: "STOP"
+    },
+    "clinic-1001-network-plan-1"
+  )
+
+{:ok, %{cycles: cycles}} = ExXendit.Subscription.list_cycles(plan.id)
+```
+
+A customer without a saved card starts a plan through a session with
+`session_type: "SUBSCRIPTION"` and a `:subscription` schedule. The plan is
+confirmed by the `recurring.plan.activated` webhook; each cycle reports with
+`recurring.cycle.*` events. Plans made with the legacy Subscriptions version
+(`2022-04-10`, payment methods `pm-...`) are not handled by version 2.
+
 ## Version 2 calls no legacy Xendit API
 
 Version 2 removed `ExXendit.EWallet`, `ExXendit.CreditCard`,
-`ExXendit.Subscription`, `ExXendit.Payout` and `ExXendit.XenPlatform`. An
-application that still needs them stays on `{:ex_xendit, "~> 0.1"}`. Cards,
-subscriptions and payouts on Xendit's current APIs will come in later 2.x
-releases.
+`ExXendit.Payout`, `ExXendit.XenPlatform` and the legacy plan functions of
+`ExXendit.Subscription` (that module now speaks Subscriptions
+`api-version: 2026-01-01` only). An application that still needs them stays on
+`{:ex_xendit, "~> 0.1"}`. Payouts on Xendit's current API will come in a later
+2.x release.
 
 ### If you run a xenPlatform integration on 0.1.x: before 1 February 2027
 

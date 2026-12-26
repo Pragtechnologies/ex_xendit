@@ -1,0 +1,40 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"allow_save_payment_method\":\"FORCED\",\"allowed_payment_channels\":[\"CARDS\"],\"amount\":1250.50,\"cancel_return_url\":\"https://example.com/pay/cancel\",\"country\":\"PH\",\"currency\":\"PHP\",\"customer\":{\"type\":\"INDIVIDUAL\",\"reference_id\":\"wp033-patient-1\",\"email\":\"wp033-patient@example.com\",\"individual_detail\":{\"given_names\":\"Test\",\"surname\":\"Patient\"}},\"description\":\"WP033 card session\",\"mode\":\"PAYMENT_LINK\",\"reference_id\":\"wp033-session-1\",\"session_type\":\"PAY\",\"success_return_url\":\"https://example.com/pay/success\"}",
+      "url": "https://api.xendit.co/sessions",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp033-session-1",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_session_id\":\"ps-6b2fa253756d5b74e4abf5e2\",\"created\":\"2026-12-26T11:17:39.305Z\",\"updated\":\"2026-12-26T11:17:39.305Z\",\"status\":\"ACTIVE\",\"reference_id\":\"wp033-session-1\",\"currency\":\"PHP\",\"amount\":1250.5,\"country\":\"PH\",\"expires_at\":\"2026-12-27T11:17:38.510Z\",\"session_type\":\"PAY\",\"mode\":\"PAYMENT_LINK\",\"locale\":\"en\",\"business_id\":\"6163f373dac5503a0705b783\",\"expires_ttl\":86399,\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"capture_method\":\"AUTOMATIC\",\"allowed_payment_channels\":[\"CARDS\"],\"description\":\"WP033 card session\",\"success_return_url\":\"https://example.com/pay/success\",\"cancel_return_url\":\"https://example.com/pay/cancel\",\"payment_link_url\":\"https://dev.xen.to/-eCVZwPNGyb3_M\",\"allow_save_payment_method\":\"FORCED\"}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:17:39 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "742",
+        "connection": "keep-alive",
+        "etag": "W/\"2e6-5XAXtnm3jyaBpn6ZN0Cp0IJvFe8\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2fa2520000000040a5da5789c50036",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "912",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffae1f4a680806-HEL"
+      },
+      "status_code": 201
+    }
+  }
+]

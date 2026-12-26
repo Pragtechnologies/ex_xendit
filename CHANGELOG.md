@@ -12,9 +12,12 @@ legacy e-wallet, card, subscription, payout or xenPlatform calls stay on 0.1.x.
 - `ExXendit.XenPlatform` (`POST /v2/accounts`, `/transfers`,
   `/callback_urls`): use `ExXendit.Account` and `ExXendit.SplitRule`. Xendit
   pauses transfers between accounts on 1 February 2027
-- `ExXendit.CreditCard` (`/credit_card_charges`), `ExXendit.Subscription`
-  (`/recurring/plans`) and `ExXendit.Payout`: their current-API versions are
-  not in this release yet
+- `ExXendit.CreditCard` (`/credit_card_charges`): use `ExXendit.Session` and
+  `ExXendit.PaymentToken`
+- The legacy plan functions of `ExXendit.Subscription` (`/recurring/plans`
+  with `api-version: 2022-04-10`, schedules, payment methods): the module now
+  speaks `api-version: 2026-01-01` only
+- `ExXendit.Payout`: its current-API version is not in this release yet
 - The `:x_api_version` and `:with_split_rule` keys of `t:ExXendit.headers/0`
 
 ### Added: Payments API v3
@@ -43,6 +46,30 @@ legacy e-wallet, card, subscription, payout or xenPlatform calls stay on 0.1.x.
 - `ExXendit.SplitRule` (`create/3`, `get/2`): flat amounts in minor units,
   percentages in basis points
 - `for_user_id:` and `with_split_rule:` options on every call of the new modules
+
+### Added: cards, saved cards, subscriptions
+
+- `ExXendit.Session`: Payment Sessions (`create/3`, `get/2`, `cancel/3`) for
+  card payments, saving a card and starting a subscription through Xendit's
+  hosted page or Components.
+- `ExXendit.PaymentToken`: saved cards as v3 payment tokens (`get/2`,
+  `cancel/3`). A saved card is charged with `payment_token_id` in
+  `ExXendit.PaymentRequest.create/3`.
+- `ExXendit.Subscription` and `ExXendit.Subscription.Cycle`: recurring plans
+  on `api-version: 2026-01-01` (`create/3`, `get/2`, `update/4`,
+  `deactivate/3`) and their cycles (`list_cycles/2`, `get_cycle/3`,
+  `update_cycle/5`, `cancel_cycle/4`, `force_attempt_cycle/4`,
+  `simulate_cycle/6`). The legacy Subscriptions version is not supported.
+- Webhook events `payment_session.completed`, `payment_session.expired`,
+  `payment_token.activation`, `payment_token.failure`, `payment_token.expiry`,
+  `recurring.plan.activated`, `recurring.plan.inactivated` and
+  `recurring.cycle.created`, `.retrying`, `.succeeded`, `.failed`,
+  `.force_attempt_failed`.
+- Every request builder refuses card data (`card_number`, `cvn`, `cvv`,
+  `card_details`) with `CARD_DATA_NOT_ALLOWED`; there is no function that
+  creates a payment token from a card number.
+- `items[].net_unit_amount` is converted from integer minor units like
+  `amount`.
 
 ### Other
 
