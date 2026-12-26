@@ -7,7 +7,7 @@
       "headers": {
         "accept": "application/json",
         "accept-encoding": "gzip",
-        "authorization": "Basic eG5kX2RldmVsb3BtZW50X3JpdkNCemY5SFl4OFU5ZzM2NEh2cVR0OHFLQVBERFI3UVlGZTdwQlBsOGxlZjhoQ0t0QlBYbng3QzFLVTQzOg==",
+        "authorization": "***",
         "content-type": "application/json",
         "for-user-id": "656f138e277d4ff66454ecab",
         "user-agent": "req/0.4.14",

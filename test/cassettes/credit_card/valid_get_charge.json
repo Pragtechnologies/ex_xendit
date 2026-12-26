@@ -6,7 +6,7 @@
       "url": "https://api.xendit.co/credit_card_charges/cc_674c881e5619b600163f598a?id_type=charge",
       "headers": {
         "accept-encoding": "gzip",
-        "authorization": "Basic eG5kX2RldmVsb3BtZW50X3JpdkNCemY5SFl4OFU5ZzM2NEh2cVR0OHFLQVBERFI3UVlGZTdwQlBsOGxlZjhoQ0t0QlBYbng3QzFLVTQzOg==",
+        "authorization": "***",
         "content-type": "application/json",
         "user-agent": "req/0.4.5"
       },

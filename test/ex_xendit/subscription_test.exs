@@ -1,5 +1,5 @@
 defmodule ExXendit.SubscriptionTest do
-  use ExUnit.Case, async: true
+  use ExUnit.Case, async: false
   use ExVCR.Mock, adapter: ExVCR.Adapter.Finch
 
   alias ExXendit.Subscription

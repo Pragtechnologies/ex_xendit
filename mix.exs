@@ -1,20 +1,21 @@
 defmodule ExXendit.MixProject do
   use Mix.Project
 
-  @version "0.1.10"
+  @version "2.0.0"
   @name "ExXendit"
   @organization "pragtechnologies"
   @description "Elixir library for Xendit based on https://developers.xendit.co/api-reference"
   @git "https://github.com/Pragtechnologies/ex_xendit"
 
   @deps [
-    {:finch, "~> 0.16"},
-    {:req, "~> 0.4 or ~> 1.0"},
-    {:exvcr, "~> 0.14", only: :test},
-    {:ex_doc, "~> 0.27", only: :dev, runtime: false},
-    {:excoveralls, "~> 0.10", only: :test},
+    {:finch, "~> 0.19"},
+    {:req, "~> 0.5"},
+    {:jason, "~> 1.4"},
+    {:exvcr, "~> 0.17", only: :test},
+    {:ex_doc, "~> 0.40", only: :dev, runtime: false},
+    {:excoveralls, "~> 0.18", only: :test},
     {:credo, "~> 1.7", only: [:dev], runtime: false},
-    {:dialyxir, "~> 1.1", only: [:dev], runtime: false}
+    {:dialyxir, "~> 1.4", only: [:dev], runtime: false}
   ]
 
   def project do
@@ -38,14 +39,19 @@ defmodule ExXendit.MixProject do
         extras: ["README.md", "CHANGELOG.md"]
       ],
       test_coverage: [tool: ExCoveralls],
-      preferred_cli_env: [
+      dialyzer: [
+        plt_file: {:no_warn, "priv/plts/dialyzer.plt"}
+      ]
+    ]
+  end
+
+  def cli do
+    [
+      preferred_envs: [
         coveralls: :test,
         "coveralls.detail": :test,
         "coveralls.post": :test,
         "coveralls.html": :test
-      ],
-      dialyzer: [
-        plt_file: {:no_warn, "priv/plts/dialyzer.plt"}
       ]
     ]
   end
@@ -59,7 +65,8 @@ defmodule ExXendit.MixProject do
 
   defp aliases do
     [
-      check: ["coveralls --env=test", "dialyzer", "credo"]
+      # coveralls is a test-only dependency, dialyzer and credo are dev-only.
+      check: ["cmd env MIX_ENV=test mix coveralls", "dialyzer", "credo"]
     ]
   end
 

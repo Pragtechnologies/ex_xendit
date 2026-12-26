@@ -1,0 +1,53 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"amount\":500.25,\"payment_id\":\"py-419bcada-f8c9-441d-bdf1-1ceb8e16baa2\",\"reason\":\"REQUESTED_BY_CUSTOMER\",\"reference_id\":\"wp031-gcash-1-refund\"}",
+      "url": "https://api.xendit.co/v3/refunds",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp031-gcash-1-refund",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"refund_id\":\"rfd-05b182fb-9700-82f3-aa52-a0115ee94a50\",\"reference_id\":\"wp031-gcash-1-refund\",\"business_id\":\"6163f373dac5503a0705b783\",\"payment_id\":\"py-419bcada-f8c9-441d-bdf1-1ceb8e16baa2\",\"status\":\"PENDING\",\"amount\":500.25,\"currency\":\"PHP\",\"channel_code\":\"GCASH\",\"reason\":\"REQUESTED_BY_CUSTOMER\",\"created\":\"2026-12-26T09:10:23.251Z\",\"updated\":\"2026-12-26T09:10:23.251Z\"}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 09:10:23 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "372",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"174-T7UA/+26EAW61vPNIaKsjiR/HvI\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "58",
+        "rate-limit-reset": "47.578",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2f847e000000003ff6d88df00292c4",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "611",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6fef3b72a198d85-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

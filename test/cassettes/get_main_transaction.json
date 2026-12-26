@@ -6,7 +6,7 @@
       "url": "https://api.xendit.co/transactions/txn_cda37af7-be6f-4424-b7d2-71eee10c3993",
       "headers": {
         "accept-encoding": "gzip",
-        "authorization": "Basic eG5kX2RldmVsb3BtZW50X3JpdkNCemY5SFl4OFU5ZzM2NEh2cVR0OHFLQVBERFI3UVlGZTdwQlBsOGxlZjhoQ0t0QlBYbng3QzFLVTQzOg==",
+        "authorization": "***",
         "content-type": "application/json",
         "user-agent": "req/0.4.5"
       },

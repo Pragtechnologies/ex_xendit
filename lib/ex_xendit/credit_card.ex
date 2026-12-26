@@ -1,6 +1,14 @@
 defmodule ExXendit.CreditCard do
+  @moduledoc deprecated: "Legacy Xendit API. Use the Payments API v3 modules."
   @moduledoc """
   Handles functions at https://developers.xendit.co/api-reference/#credit-cards
+
+  > #### Legacy API {: .warning}
+  >
+  > This module calls a legacy Xendit API and is kept, unchanged, for
+  > applications that still depend on it. New code uses the Payments API v3
+  > modules: `ExXendit.PaymentRequest`, `ExXendit.Payment`, `ExXendit.Refund`
+  > and `ExXendit.Webhook`.
   """
   alias ExXendit
 
