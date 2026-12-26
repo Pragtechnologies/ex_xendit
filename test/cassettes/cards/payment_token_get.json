@@ -1,0 +1,54 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/payment_tokens/pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"status\":\"ACTIVE\",\"channel_code\":\"CARDS\",\"business_id\":\"6163f373dac5503a0705b783\",\"country\":\"PH\",\"reference_id\":\"wp033-session-2_hEOrxYDraw\",\"currency\":\"PHP\",\"created\":\"2026-12-26T11:23:45.110Z\",\"updated\":\"2026-12-26T11:23:45.136Z\",\"channel_properties\":{\"card_details\":{\"masked_card_number\":\"520000XXXXXX2151\",\"expiry_month\":\"02\",\"expiry_year\":\"2030\",\"fingerprint\":\"6613f5d6822a0b001709a0e1\",\"type\":\"CREDIT\",\"network\":\"MASTERCARD\",\"country\":\"ID\",\"issuer\":\"PT BANK NEGARA INDONESIA TBK\",\"cardholder_first_name\":\"Demo\",\"cardholder_last_name\":\"Test\",\"cardholder_email\":\"cardholder@example.com\",\"cardholder_phone_number\":\"+630000000000\"},\"success_return_url\":\"https://assets.xendit.co/components/action-landing-iframe-v0.0.49.html?component_status=SUCCESS&session_auth_id=session-00fd7de4438b69f752f6c166134b04bb&env=pd&components_version=v0.0.49&token_request_id=a2c1f3c6-ff0b-4516-b709-7dc70d16ad60\",\"failure_return_url\":\"https://assets.xendit.co/components/action-landing-iframe-v0.0.49.html?component_status=FAILED&session_auth_id=session-00fd7de4438b69f752f6c166134b04bb&env=pd&components_version=v0.0.49&token_request_id=a2c1f3c6-ff0b-4516-b709-7dc70d16ad60\",\"skip_three_ds\":false,\"card_on_file_type\":\"CUSTOMER_UNSCHEDULED\",\"transaction_sequence\":\"INITIAL\"},\"description\":\"WP033 card session to pay\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"actions\":[],\"token_details\":{\"authentication_data\":{\"flow\":\"CHALLENGE\",\"a_res\":{\"eci\":\"02\",\"directory_server_trans_id\":\"f58c9bf9-a06e-4c6a-8531-1b62d2a005b0\",\"authentication_value\":\"AAIBBYNoEwAAACcKhAJkdQAAAAA=\",\"message_version\":\"2.2.0\",\"three_ds_trans_status\":\"Y\"}},\"authorization_data\":{\"network_response_code\":\"00\",\"network_response_code_descriptor\":\"Approved and completed sucessfully\",\"cvn_verification_result\":\"MATCH\",\"address_verification_result\":\"NOT_SUPPORTED\",\"authorization_code\":\"757454\",\"retrieval_reference_number\":\"636011322914\",\"acquirer_merchant_id\":\"104019905\",\"reconciliation_id\":\"7982842370596613503813\",\"network_transaction_id\":\"1226MCC695231\"}}}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:24:35 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"81c-ipinZsqr1HYh7hqZh9TqD2DVOWM\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa3f30000000038a3ee432b1388c7",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "155",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "content-security-policy-report-only": "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=hR1qm03dkuQE1umtXVLciJUwBrwxVFI11tV_NhLAIe8-1798284274.9048166-1.0.1.1-QvnCQsnL_HbxPl4Rs513VBocjAsy2qhJV1bRhl208xZIR2LtWuBCn3hMHrxcW4Vv1ZO.fdz7UW8MnCUFbIKlQmGzcIheMuX9jbpRUaUImdhSTTGig00rBaVi16b4mXB0wXaEye_bRI.ksRxd02srzCdQqeVdlBopC.IirYIi0dQ; report-to cf-csp-endpoint",
+        "cf-cache-status": "DYNAMIC",
+        "report-to": "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=hR1qm03dkuQE1umtXVLciJUwBrwxVFI11tV_NhLAIe8-1798284274.9048166-1.0.1.1-QvnCQsnL_HbxPl4Rs513VBocjAsy2qhJV1bRhl208xZIR2LtWuBCn3hMHrxcW4Vv1ZO.fdz7UW8MnCUFbIKlQmGzcIheMuX9jbpRUaUImdhSTTGig00rBaVi16b4mXB0wXaEye_bRI.ksRxd02srzCdQqeVdlBopC.IirYIi0dQ\"}]}",
+        "reporting-endpoints": "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=hR1qm03dkuQE1umtXVLciJUwBrwxVFI11tV_NhLAIe8-1798284274.9048166-1.0.1.1-QvnCQsnL_HbxPl4Rs513VBocjAsy2qhJV1bRhl208xZIR2LtWuBCn3hMHrxcW4Vv1ZO.fdz7UW8MnCUFbIKlQmGzcIheMuX9jbpRUaUImdhSTTGig00rBaVi16b4mXB0wXaEye_bRI.ksRxd02srzCdQqeVdlBopC.IirYIi0dQ\"",
+        "cf-ray": "a6ffb84e2a2bb185-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

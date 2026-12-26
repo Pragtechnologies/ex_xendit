@@ -1,0 +1,53 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"channel_properties\":{\"card_on_file_type\":\"MERCHANT_UNSCHEDULED\",\"transaction_sequence\":\"SUBSEQUENT\",\"success_return_url\":\"https://example.com/pay/success\",\"failure_return_url\":\"https://example.com/pay/failure\"},\"country\":\"PH\",\"currency\":\"PHP\",\"description\":\"WP033 saved card charge\",\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"reference_id\":\"wp033-charge-1\",\"request_amount\":500.25,\"type\":\"PAY\"}",
+      "url": "https://api.xendit.co/v3/payment_requests",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp033-charge-1",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_request_id\":\"pr-f575a150-82c9-85ab-ab59-b5dd88f848b6\",\"status\":\"SUCCEEDED\",\"type\":\"PAY\",\"channel_code\":\"CARDS\",\"business_id\":\"6163f373dac5503a0705b783\",\"country\":\"PH\",\"reference_id\":\"wp033-charge-1\",\"currency\":\"PHP\",\"capture_method\":\"AUTOMATIC\",\"request_amount\":500.25,\"created\":\"2026-12-26T11:24:40.903Z\",\"updated\":\"2026-12-26T11:24:40.912Z\",\"channel_properties\":{\"success_return_url\":\"https://example.com/pay/success\",\"failure_return_url\":\"https://example.com/pay/failure\",\"skip_three_ds\":false,\"card_on_file_type\":\"MERCHANT_UNSCHEDULED\",\"transaction_sequence\":\"SUBSEQUENT\"},\"description\":\"WP033 saved card charge\",\"metadata\":{},\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"latest_payment_id\":\"py-f575a150-82c9-85ab-ab59-b5dd88f848b6\",\"latest_payment\":{\"payment_id\":\"py-f575a150-82c9-85ab-ab59-b5dd88f848b6\",\"business_id\":\"6163f373dac5503a0705b783\",\"reference_id\":\"wp033-charge-1\",\"payment_request_id\":\"pr-f575a150-82c9-85ab-ab59-b5dd88f848b6\",\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"type\":\"PAY\",\"country\":\"PH\",\"currency\":\"PHP\",\"request_amount\":500.25,\"capture_method\":\"AUTOMATIC\",\"channel_code\":\"CARDS\",\"status\":\"SUCCEEDED\",\"created\":\"2026-12-26T11:24:40.903Z\",\"updated\":\"2026-12-26T11:24:40.912Z\",\"captures\":[{\"capture_id\":\"cptr-b46b4d77-c008-85b2-b25b-436dd6c243e0\",\"capture_timestamp\":\"2026-12-26T11:24:41.155Z\",\"capture_amount\":500.25}],\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"metadata\":{},\"payment_details\":{\"authorization_data\":{\"network_response_code\":\"00\",\"network_response_code_descriptor\":\"Approved and completed sucessfully\",\"address_verification_result\":\"NOT_SUPPORTED\",\"authorization_code\":\"965699\",\"retrieval_reference_number\":\"636011322917\",\"acquirer_merchant_id\":\"104019905\",\"reconciliation_id\":\"7982842813046983003812\",\"network_transaction_id\":\"1226MCC169369\"}}},\"actions\":[]}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:24:41 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1922",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"782-Q0QnVoe6fmnvf3yss2D8wUECras\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa3f80000000062548bf448b99779",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "1348",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffb8700dfcb185-HEL"
+      },
+      "status_code": 201
+    }
+  }
+]

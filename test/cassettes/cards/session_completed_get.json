@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/sessions/ps-6b2fa2805940ce5475653e60",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_session_id\":\"ps-6b2fa2805940ce5475653e60\",\"created\":\"2026-12-26T11:18:24.732Z\",\"updated\":\"2026-12-26T11:23:57.567Z\",\"status\":\"COMPLETED\",\"reference_id\":\"wp033-session-2\",\"currency\":\"PHP\",\"amount\":1250.5,\"country\":\"PH\",\"expires_at\":\"2026-12-27T11:18:24.436Z\",\"session_type\":\"PAY\",\"mode\":\"PAYMENT_LINK\",\"locale\":\"en\",\"business_id\":\"6163f373dac5503a0705b783\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"capture_method\":\"AUTOMATIC\",\"allowed_payment_channels\":[\"CARDS\"],\"description\":\"WP033 card session to pay\",\"success_return_url\":\"https://example.com/pay/success\",\"cancel_return_url\":\"https://example.com/pay/cancel\",\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"payment_request_id\":\"pr-49b950f3-bd14-858f-b636-7399a7189a26\",\"latest_payment_request_id\":\"pr-49b950f3-bd14-858f-b636-7399a7189a26\",\"payment_id\":\"py-49b950f3-bd14-858f-b636-7399a7189a26\",\"payment_link_url\":\"https://dev.xen.to/1yKiNRrdp-g-qc\",\"allow_save_payment_method\":\"FORCED\"}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:24:29 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "981",
+        "connection": "keep-alive",
+        "etag": "W/\"3d5-BGroUh8CMu+9B/T0mcrKWi+qf8U\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2fa3ed00000000220724f9826547ea",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "48",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffb82ccf92b185-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

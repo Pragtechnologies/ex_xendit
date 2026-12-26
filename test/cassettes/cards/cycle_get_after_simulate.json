@@ -1,0 +1,47 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/recurring/plans/repl_eeda636a-b270-4ab4-be2e-9a21461b77fb/cycles/recy_8c12a01b-78d5-486c-92e4-2f4faa63bc2f",
+      "headers": {
+        "api-version": "2026-01-01",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"recy_8c12a01b-78d5-486c-92e4-2f4faa63bc2f\",\"created\":\"2026-12-26T11:24:47.347Z\",\"updated\":\"2026-12-26T11:25:05.860Z\",\"type\":\"SCHEDULED\",\"reference_id\":\"wp033-plan-1\",\"plan_id\":\"repl_eeda636a-b270-4ab4-be2e-9a21461b77fb\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"attempt_count\":1,\"cycle_number\":1,\"attempt_details\":[{\"created\":\"2026-12-26T11:25:03.469Z\",\"payment_id\":\"py-be3f6416-030a-8537-ba69-78cf235a9ce5\",\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"status\":\"SUCCEEDED\",\"failure_code\":null,\"type\":\"INITIAL\",\"attempt_number\":1,\"action_number\":1,\"next_retry_timestamp\":null,\"payment_session\":null}],\"status\":\"SUCCEEDED\",\"scheduled_timestamp\":\"2027-02-01T00:00:00.000Z\",\"currency\":\"PHP\",\"amount\":4999,\"forced_attempt_count\":0,\"metadata\":null}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:25:17 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "783",
+        "connection": "keep-alive",
+        "content-security-policy": "block-all-mixed-content;default-src 'self';base-uri 'self';font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "etag": "W/\"30f-B9kMfAx8GMKZNv1EQIu9jqp0Rh0\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa41d000000004ae2d3e6df7eb734",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "41",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffb9554e4ab185-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

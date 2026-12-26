@@ -1,0 +1,52 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/payment_tokens/pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1/cancel",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "idempotency-key": "wp033-token-cancel",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"status\":\"CANCELED\",\"channel_code\":\"CARDS\",\"business_id\":\"6163f373dac5503a0705b783\",\"country\":\"PH\",\"reference_id\":\"wp033-session-2_hEOrxYDraw\",\"currency\":\"PHP\",\"created\":\"2026-12-26T11:23:45.110Z\",\"updated\":\"2026-12-26T11:23:45.136Z\",\"channel_properties\":{\"card_details\":{\"masked_card_number\":\"520000XXXXXX2151\",\"expiry_month\":\"02\",\"expiry_year\":\"2030\",\"fingerprint\":\"6613f5d6822a0b001709a0e1\",\"type\":\"CREDIT\",\"network\":\"MASTERCARD\",\"country\":\"ID\",\"issuer\":\"PT BANK NEGARA INDONESIA TBK\",\"cardholder_first_name\":\"Demo\",\"cardholder_last_name\":\"Test\",\"cardholder_email\":\"cardholder@example.com\",\"cardholder_phone_number\":\"+630000000000\"},\"success_return_url\":\"https://assets.xendit.co/components/action-landing-iframe-v0.0.49.html?component_status=SUCCESS&session_auth_id=session-00fd7de4438b69f752f6c166134b04bb&env=pd&components_version=v0.0.49&token_request_id=a2c1f3c6-ff0b-4516-b709-7dc70d16ad60\",\"failure_return_url\":\"https://assets.xendit.co/components/action-landing-iframe-v0.0.49.html?component_status=FAILED&session_auth_id=session-00fd7de4438b69f752f6c166134b04bb&env=pd&components_version=v0.0.49&token_request_id=a2c1f3c6-ff0b-4516-b709-7dc70d16ad60\",\"skip_three_ds\":false,\"card_on_file_type\":\"CUSTOMER_UNSCHEDULED\",\"transaction_sequence\":\"INITIAL\"},\"description\":\"WP033 card session to pay\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"actions\":[]}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:25:28 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1422",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"58e-5CwfqXkk3WveNwnPKbHLbRPeZMo\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa4270000000039952c2372ffff04",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "298",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffb997cefbb185-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

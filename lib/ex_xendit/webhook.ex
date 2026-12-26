@@ -31,10 +31,27 @@ defmodule ExXendit.Webhook do
   | `account.suspended`      | `:account_suspended`      | `%ExXendit.Account{}` |
   | `account.cleared`        | `:account_cleared`        | `%ExXendit.Account{}` |
   | `split.payment`          | `:split_payment`          | `%ExXendit.Webhook.SplitPayment{}` |
+  | `payment_session.completed` | `:payment_session_completed` | `%ExXendit.Session{}` |
+  | `payment_session.expired`   | `:payment_session_expired`   | `%ExXendit.Session{}` |
+  | `payment_token.activation`  | `:payment_token_activation`  | `%ExXendit.PaymentToken{}` |
+  | `payment_token.failure`     | `:payment_token_failure`     | `%ExXendit.PaymentToken{}` |
+  | `payment_token.expiry`      | `:payment_token_expiry`      | `%ExXendit.PaymentToken{}` |
+  | `recurring.plan.activated`   | `:recurring_plan_activated`   | `%ExXendit.Subscription{}` |
+  | `recurring.plan.inactivated` | `:recurring_plan_inactivated` | `%ExXendit.Subscription{}` |
+  | `recurring.cycle.created`    | `:recurring_cycle_created`    | `%ExXendit.Subscription.Cycle{}` |
+  | `recurring.cycle.retrying`   | `:recurring_cycle_retrying`   | `%ExXendit.Subscription.Cycle{}` |
+  | `recurring.cycle.succeeded`  | `:recurring_cycle_succeeded`  | `%ExXendit.Subscription.Cycle{}` |
+  | `recurring.cycle.failed`     | `:recurring_cycle_failed`     | `%ExXendit.Subscription.Cycle{}` |
+  | `recurring.cycle.force_attempt_failed` | `:recurring_cycle_force_attempt_failed` | `%ExXendit.Subscription.Cycle{}` |
 
   For `account.verification` read `data.kyc_status`; take live payments for a
   sub-account only after `:passed`. Xendit does not resend this event: use
   `ExXendit.Account.get_verification/2` to catch up.
+
+  A cycle that is paid also produces a `payment.capture` event, and a failed
+  one a `payment.failure` event. Xendit documents no `x-callback-token` on the
+  session webhook page; this library requires the token for every event all
+  the same.
 
   Any other event is `{:error, %ExXendit.Error{kind: :unknown_event}}`.
   Answer Xendit with HTTP 200 for those too, or it will retry for a day.
@@ -62,7 +79,11 @@ defmodule ExXendit.Webhook do
   alias ExXendit.Money
   alias ExXendit.Params
   alias ExXendit.Payment
+  alias ExXendit.PaymentToken
   alias ExXendit.Refund
+  alias ExXendit.Session
+  alias ExXendit.Subscription
+  alias ExXendit.Subscription.Cycle
 
   defmodule SplitPayment do
     @moduledoc """
@@ -138,6 +159,18 @@ defmodule ExXendit.Webhook do
             | :account_suspended
             | :account_cleared
             | :split_payment
+            | :payment_session_completed
+            | :payment_session_expired
+            | :payment_token_activation
+            | :payment_token_failure
+            | :payment_token_expiry
+            | :recurring_plan_activated
+            | :recurring_plan_inactivated
+            | :recurring_cycle_created
+            | :recurring_cycle_retrying
+            | :recurring_cycle_succeeded
+            | :recurring_cycle_failed
+            | :recurring_cycle_force_attempt_failed
 
     @type t :: %__MODULE__{
             id: String.t(),
@@ -147,7 +180,11 @@ defmodule ExXendit.Webhook do
               ExXendit.Payment.t()
               | ExXendit.Refund.t()
               | ExXendit.Account.t()
-              | ExXendit.Webhook.SplitPayment.t(),
+              | ExXendit.Webhook.SplitPayment.t()
+              | ExXendit.Session.t()
+              | ExXendit.PaymentToken.t()
+              | ExXendit.Subscription.t()
+              | ExXendit.Subscription.Cycle.t(),
             business_id: String.t() | nil,
             created: String.t() | nil,
             api_version: String.t() | nil,
@@ -170,7 +207,19 @@ defmodule ExXendit.Webhook do
     "account.suspected" => {:account_suspected, :account},
     "account.suspended" => {:account_suspended, :account},
     "account.cleared" => {:account_cleared, :account},
-    "split.payment" => {:split_payment, :split_payment}
+    "split.payment" => {:split_payment, :split_payment},
+    "payment_session.completed" => {:payment_session_completed, :session},
+    "payment_session.expired" => {:payment_session_expired, :session},
+    "payment_token.activation" => {:payment_token_activation, :payment_token},
+    "payment_token.failure" => {:payment_token_failure, :payment_token},
+    "payment_token.expiry" => {:payment_token_expiry, :payment_token},
+    "recurring.plan.activated" => {:recurring_plan_activated, :plan},
+    "recurring.plan.inactivated" => {:recurring_plan_inactivated, :plan},
+    "recurring.cycle.created" => {:recurring_cycle_created, :cycle},
+    "recurring.cycle.retrying" => {:recurring_cycle_retrying, :cycle},
+    "recurring.cycle.succeeded" => {:recurring_cycle_succeeded, :cycle},
+    "recurring.cycle.failed" => {:recurring_cycle_failed, :cycle},
+    "recurring.cycle.force_attempt_failed" => {:recurring_cycle_force_attempt_failed, :cycle}
   }
 
   @type headers :: [{String.t(), String.t() | [String.t()]}] | %{String.t() => term()}
@@ -221,9 +270,9 @@ defmodule ExXendit.Webhook do
       iex> {event.type, event.id, event.data.amount}
       {:refund_succeeded, "refund.succeeded:rfd-1:SUCCEEDED", 50000}
 
-      iex> {:error, error} = ExXendit.Webhook.parse(~s({"event":"payment_token.activation","data":{}}))
+      iex> {:error, error} = ExXendit.Webhook.parse(~s({"event":"payout.succeeded","data":{}}))
       iex> {error.kind, error.code}
-      {:unknown_event, "payment_token.activation"}
+      {:unknown_event, "payout.succeeded"}
 
       iex> {:error, error} = ExXendit.Webhook.parse("not json")
       iex> error.kind
@@ -264,6 +313,10 @@ defmodule ExXendit.Webhook do
   defp data(:payment, data), do: Payment.from_map(data)
   defp data(:refund, data), do: Refund.from_map(data)
   defp data(:account, data), do: Account.from_map(data)
+  defp data(:session, data), do: Session.from_map(data)
+  defp data(:payment_token, data), do: PaymentToken.from_map(data)
+  defp data(:plan, data), do: Subscription.from_map(data)
+  defp data(:cycle, data), do: Cycle.from_map(data)
 
   defp data(:split_payment, data) do
     currency = Params.string(data["currency"])
@@ -288,6 +341,13 @@ defmodule ExXendit.Webhook do
   # The state that makes two events about the same object different: its
   # status, or for an account verification its KYC status.
   defp state(%{"kyc" => %{"status" => status}}), do: Params.string(status)
+
+  # A cycle can retry several times in the same status; the attempt count
+  # keeps those events apart.
+  defp state(%{"attempt_count" => count, "forced_attempt_count" => forced} = data)
+       when is_integer(count) and is_integer(forced),
+       do: "#{Params.string(data["status"])}:#{count}:#{forced}"
+
   defp state(data), do: Params.string(data["status"])
 
   defp event(type, name, data, object_id, webhook_id, body) do

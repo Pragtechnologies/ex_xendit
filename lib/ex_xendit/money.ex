@@ -66,9 +66,11 @@ defmodule ExXendit.Money do
       "1250.50"
       iex> ExXendit.Money.to_major(10000, "IDR")
       10000
+      iex> ExXendit.Money.to_major(-50, "PHP") |> Jason.encode!()
+      "-0.50"
   """
-  @spec to_major(non_neg_integer(), String.t()) :: non_neg_integer() | struct()
-  def to_major(minor, currency) when is_integer(minor) and minor >= 0 and is_binary(currency) do
+  @spec to_major(integer(), String.t()) :: integer() | struct()
+  def to_major(minor, currency) when is_integer(minor) and is_binary(currency) do
     factor = factor(currency)
 
     case rem(minor, factor) do
@@ -76,8 +78,12 @@ defmodule ExXendit.Money do
         div(minor, factor)
 
       fraction ->
-        digits = fraction |> Integer.to_string() |> String.pad_leading(exponent(currency), "0")
-        Jason.Fragment.new("#{div(minor, factor)}.#{digits}")
+        sign = if minor < 0, do: "-", else: ""
+
+        digits =
+          abs(fraction) |> Integer.to_string() |> String.pad_leading(exponent(currency), "0")
+
+        Jason.Fragment.new("#{sign}#{div(abs(minor), factor)}.#{digits}")
     end
   end
 

@@ -1,0 +1,48 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/recurring/plans/repl_eeda636a-b270-4ab4-be2e-9a21461b77fb/deactivate",
+      "headers": {
+        "api-version": "2026-01-01",
+        "authorization": "***",
+        "idempotency-key": "wp033-plan-1-stop",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"repl_eeda636a-b270-4ab4-be2e-9a21461b77fb\",\"reference_id\":\"wp033-plan-1\",\"customer_id\":\"cust-bb8569b0-c609-4533-9e45-58da1e3dae20\",\"failed_cycle_action\":\"STOP\",\"recurring_cycle_count\":2,\"country\":\"PH\",\"currency\":\"PHP\",\"amount\":4999,\"status\":\"INACTIVE\",\"created\":\"2026-12-26T11:24:47.347Z\",\"updated\":\"2026-12-26T11:25:22.456Z\",\"payment_tokens\":[{\"payment_token_id\":\"pt-a6ff8f2f-0c24-8533-a300-c5bf7ed40bd1\",\"rank\":1}],\"schedule\":{\"interval\":\"MONTH\",\"interval_count\":1,\"total_recurrence\":null,\"anchor_date\":\"2027-02-01T00:00:00Z\",\"retry_interval\":null,\"retry_interval_count\":null,\"total_retry\":null,\"failed_attempt_notifications\":[],\"created\":\"2026-12-26T11:24:47.347Z\",\"updated\":\"2026-12-26T11:24:47.347Z\"},\"immediate_payment\":false,\"locale\":\"en\",\"notification_channels\":[],\"metadata\":null,\"description\":\"WP033 monthly plan\",\"items\":null,\"payment_link_for_failed_attempt\":false,\"failure_code\":null,\"payment_session_id\":null}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:25:22 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "930",
+        "connection": "keep-alive",
+        "content-security-policy": "block-all-mixed-content;default-src 'self';base-uri 'self';font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "etag": "W/\"3a2-LJwEPEsxA2xeCyDb9lbIedOs8BQ\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa4220000000019efb3ff03f7ed32",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "75",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffb9767a67b185-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

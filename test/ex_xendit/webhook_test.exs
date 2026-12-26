@@ -224,6 +224,81 @@ defmodule ExXendit.WebhookTest do
                Webhook.parse(%{"event" => "split.payment", "data" => %{}})
     end
 
+    test "session and payment token events" do
+      assert {:ok,
+              %Event{
+                id: "payment_session.completed:ps-0000000000000000000000a1:COMPLETED",
+                type: :payment_session_completed,
+                data: %ExXendit.Session{
+                  status: :completed,
+                  amount: 125_050,
+                  payment_id: "py-00000000-0000-4000-8000-000000000001",
+                  payment_token_id: "pt-00000000-0000-4000-8000-000000000001"
+                }
+              }} = Webhook.parse(fixture("payment_session_completed"))
+
+      assert {:ok,
+              %Event{
+                id: "payment_token.activation:pt-00000000-0000-4000-8000-000000000001:ACTIVE",
+                type: :payment_token_activation,
+                data: %ExXendit.PaymentToken{
+                  status: :active,
+                  card: %{masked_number: "400000XXXXXX1091", network: "VISA"}
+                }
+              }} = Webhook.parse(fixture("payment_token_activation"))
+
+      for {name, type} <- [
+            {"payment_session.expired", :payment_session_expired},
+            {"payment_token.failure", :payment_token_failure},
+            {"payment_token.expiry", :payment_token_expiry}
+          ] do
+        assert {:ok, %Event{type: ^type, name: ^name}} =
+                 Webhook.parse(%{"event" => name, "data" => %{"status" => "X"}})
+      end
+    end
+
+    test "subscription events; a cycle's attempt count is in the dedup key" do
+      assert {:ok,
+              %Event{
+                id: "recurring.plan.activated:repl_00000000-0000-4000-8000-000000000001:ACTIVE",
+                type: :recurring_plan_activated,
+                api_version: "2026-01-01",
+                data: %ExXendit.Subscription{status: :active, amount: 499_900}
+              }} = Webhook.parse(fixture("recurring_plan_activated"))
+
+      assert {:ok,
+              %Event{
+                id:
+                  "recurring.cycle.retrying:recy_00000000-0000-4000-8000-000000000001:RETRYING:1:0",
+                type: :recurring_cycle_retrying,
+                data: %ExXendit.Subscription.Cycle{
+                  status: :retrying,
+                  attempt_count: 1,
+                  attempts: [%{failure_code: "INSUFFICIENT_BALANCE"}]
+                }
+              }} = Webhook.parse(fixture("recurring_cycle_retrying"))
+
+      second =
+        "recurring_cycle_retrying"
+        |> fixture()
+        |> Jason.decode!()
+        |> put_in(["data", "attempt_count"], 2)
+
+      assert {:ok, %Event{id: id}} = Webhook.parse(second)
+      assert String.ends_with?(id, ":RETRYING:2:0")
+
+      for {name, type} <- [
+            {"recurring.plan.inactivated", :recurring_plan_inactivated},
+            {"recurring.cycle.created", :recurring_cycle_created},
+            {"recurring.cycle.succeeded", :recurring_cycle_succeeded},
+            {"recurring.cycle.failed", :recurring_cycle_failed},
+            {"recurring.cycle.force_attempt_failed", :recurring_cycle_force_attempt_failed}
+          ] do
+        assert {:ok, %Event{type: ^type, name: ^name}} =
+                 Webhook.parse(%{"event" => name, "data" => %{"id" => "x", "status" => "X"}})
+      end
+    end
+
     test "a decoded map works like the raw body, for every known event" do
       for {name, type} <- [
             {"payment.capture", :payment_capture},
@@ -246,7 +321,7 @@ defmodule ExXendit.WebhookTest do
 
     test "an unknown event type is an error value" do
       for name <- [
-            "payment_token.activation",
+            "payout.succeeded",
             "payment.refunded",
             "",
             String.duplicate("x", 5000)
