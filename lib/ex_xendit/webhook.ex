@@ -26,6 +26,15 @@ defmodule ExXendit.Webhook do
   | `payment_request.expiry` | `:payment_request_expiry` | `%ExXendit.Payment{}` |
   | `refund.succeeded`       | `:refund_succeeded`       | `%ExXendit.Refund{}`  |
   | `refund.failed`          | `:refund_failed`          | `%ExXendit.Refund{}`  |
+  | `account.verification`   | `:account_verification`   | `%ExXendit.Account{}` |
+  | `account.suspected`      | `:account_suspected`      | `%ExXendit.Account{}` |
+  | `account.suspended`      | `:account_suspended`      | `%ExXendit.Account{}` |
+  | `account.cleared`        | `:account_cleared`        | `%ExXendit.Account{}` |
+  | `split.payment`          | `:split_payment`          | `%ExXendit.Webhook.SplitPayment{}` |
+
+  For `account.verification` read `data.kyc_status`; take live payments for a
+  sub-account only after `:passed`. Xendit does not resend this event: use
+  `ExXendit.Account.get_verification/2` to catch up.
 
   Any other event is `{:error, %ExXendit.Error{kind: :unknown_event}}`.
   Answer Xendit with HTTP 200 for those too, or it will retry for a day.
@@ -48,10 +57,57 @@ defmodule ExXendit.Webhook do
       end
   """
 
+  alias ExXendit.Account
   alias ExXendit.Error
+  alias ExXendit.Money
   alias ExXendit.Params
   alias ExXendit.Payment
   alias ExXendit.Refund
+
+  defmodule SplitPayment do
+    @moduledoc """
+    One route of a split rule applied to a payment, from a `split.payment`
+    webhook. Xendit sends one event per route.
+
+      * `:id` - the id of this split
+      * `:split_rule_id`, `:reference_id` (of the route), `:payment_id`,
+        `:payment_reference_id`, `:source_account_id`, `:destination_account_id`
+      * `:status` - `:completed`, `:failed` or `:unknown`
+      * `:amount` - integer minor units; `:currency`
+      * `:failure_code` - for example `"INSUFFICIENT_BALANCE"`
+      * `:raw` - the decoded `data`
+    """
+
+    @type t :: %__MODULE__{
+            id: String.t() | nil,
+            split_rule_id: String.t() | nil,
+            reference_id: String.t() | nil,
+            payment_id: String.t() | nil,
+            payment_reference_id: String.t() | nil,
+            source_account_id: String.t() | nil,
+            destination_account_id: String.t() | nil,
+            status: :completed | :failed | :unknown,
+            amount: integer() | nil,
+            currency: String.t() | nil,
+            failure_code: String.t() | nil,
+            raw: map()
+          }
+
+    defstruct [
+      :id,
+      :split_rule_id,
+      :reference_id,
+      :payment_id,
+      :payment_reference_id,
+      :source_account_id,
+      :destination_account_id,
+      :amount,
+      :currency,
+      :failure_code,
+      status: :unknown,
+      raw: %{}
+    ]
+  end
 
   defmodule Event do
     @moduledoc """
@@ -63,7 +119,8 @@ defmodule ExXendit.Webhook do
         `"payment.capture:py-...:SUCCEEDED"`)
       * `:type` - the event as an atom, see `ExXendit.Webhook`
       * `:name` - the event name as sent by Xendit
-      * `:data` - `%ExXendit.Payment{}` or `%ExXendit.Refund{}`
+      * `:data` - `%ExXendit.Payment{}`, `%ExXendit.Refund{}`,
+        `%ExXendit.Account{}` or `%ExXendit.Webhook.SplitPayment{}`
       * `:business_id`, `:created`, `:api_version` - from the envelope
       * `:raw` - the decoded body
     """
@@ -76,12 +133,21 @@ defmodule ExXendit.Webhook do
             | :payment_request_expiry
             | :refund_succeeded
             | :refund_failed
+            | :account_verification
+            | :account_suspected
+            | :account_suspended
+            | :account_cleared
+            | :split_payment
 
     @type t :: %__MODULE__{
             id: String.t(),
             type: type(),
             name: String.t(),
-            data: ExXendit.Payment.t() | ExXendit.Refund.t(),
+            data:
+              ExXendit.Payment.t()
+              | ExXendit.Refund.t()
+              | ExXendit.Account.t()
+              | ExXendit.Webhook.SplitPayment.t(),
             business_id: String.t() | nil,
             created: String.t() | nil,
             api_version: String.t() | nil,
@@ -99,7 +165,12 @@ defmodule ExXendit.Webhook do
     "payment.expiry" => {:payment_expiry, :payment},
     "payment_request.expiry" => {:payment_request_expiry, :payment},
     "refund.succeeded" => {:refund_succeeded, :refund},
-    "refund.failed" => {:refund_failed, :refund}
+    "refund.failed" => {:refund_failed, :refund},
+    "account.verification" => {:account_verification, :account},
+    "account.suspected" => {:account_suspected, :account},
+    "account.suspended" => {:account_suspended, :account},
+    "account.cleared" => {:account_cleared, :account},
+    "split.payment" => {:split_payment, :split_payment}
   }
 
   @type headers :: [{String.t(), String.t() | [String.t()]}] | %{String.t() => term()}
@@ -170,13 +241,9 @@ defmodule ExXendit.Webhook do
 
   defp parse(%{"event" => name, "data" => %{} = data} = body, webhook_id) when is_binary(name) do
     case @events do
-      %{^name => {type, :payment}} ->
-        payment = Payment.from_map(data)
-        {:ok, event(type, name, payment, payment.id, webhook_id, body)}
-
-      %{^name => {type, :refund}} ->
-        refund = Refund.from_map(data)
-        {:ok, event(type, name, refund, refund.id, webhook_id, body)}
+      %{^name => {type, kind}} ->
+        data = data(kind, data)
+        {:ok, event(type, name, data, data.id, webhook_id, body)}
 
       _ ->
         {:error,
@@ -194,9 +261,38 @@ defmodule ExXendit.Webhook do
   defp invalid_payload(message),
     do: {:error, Error.new(:invalid_payload, "INVALID_WEBHOOK_PAYLOAD", message)}
 
+  defp data(:payment, data), do: Payment.from_map(data)
+  defp data(:refund, data), do: Refund.from_map(data)
+  defp data(:account, data), do: Account.from_map(data)
+
+  defp data(:split_payment, data) do
+    currency = Params.string(data["currency"])
+
+    %SplitPayment{
+      id: Params.string(data["id"]),
+      split_rule_id: Params.string(data["split_rule_id"]),
+      reference_id: Params.string(data["reference_id"]),
+      payment_id: Params.string(data["payment_id"]),
+      payment_reference_id: Params.string(data["payment_reference_id"]),
+      source_account_id: Params.string(data["source_account_id"]),
+      destination_account_id: Params.string(data["destination_account_id"]),
+      status:
+        Map.get(%{"COMPLETED" => :completed, "FAILED" => :failed}, data["status"], :unknown),
+      amount: Money.to_minor(data["amount"], currency),
+      currency: currency,
+      failure_code: Params.string(data["failure_code"]),
+      raw: data
+    }
+  end
+
+  # The state that makes two events about the same object different: its
+  # status, or for an account verification its KYC status.
+  defp state(%{"kyc" => %{"status" => status}}), do: Params.string(status)
+  defp state(data), do: Params.string(data["status"])
+
   defp event(type, name, data, object_id, webhook_id, body) do
     %Event{
-      id: webhook_id || "#{name}:#{object_id}:#{Params.string(data.raw["status"])}",
+      id: webhook_id || "#{name}:#{object_id}:#{state(data.raw)}",
       type: type,
       name: name,
       data: data,

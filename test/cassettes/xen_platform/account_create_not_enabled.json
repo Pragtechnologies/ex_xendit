@@ -1,0 +1,40 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"email\":\"wp032-clinic@example.com\",\"identity\":{\"country_of_incorporation\":\"PH\",\"entity_type\":\"CORPORATION\"},\"name\":\"WP-032 Test Clinic\"}",
+      "url": "https://api.xendit.co/v3/accounts",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp032-account-1",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"error_code\":\"DISALLOWED_OPERATION\",\"message\":\"Your account is not allowed to use this version. Please use v2/accounts API instead.\"}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 10:19:10 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "134",
+        "connection": "keep-alive",
+        "etag": "W/\"86-x5aCFPrg1pw8Hv5idb/MxiusbKM\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2f949d000000005e31cc986e398485",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "66",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ff5876aec2f78c-HEL"
+      },
+      "status_code": 403
+    }
+  }
+]

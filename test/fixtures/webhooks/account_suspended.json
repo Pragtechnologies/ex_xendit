@@ -1,0 +1,1 @@
+{"event":"account.suspended","created":"2026-12-26T11:00:00Z","business_id":"000000000000000000000001","updated":"2026-12-26T11:00:00Z","data":{"id":"00000000000000000000a001","created":"2026-12-20T10:00:00Z","updated":"2026-12-26T11:00:00Z","email":"owner@example.com","public_profile":{"business_name":"Example Clinic"},"status":"SUSPENDED","reason":"FRAUD_PROMO_ABUSE"}}

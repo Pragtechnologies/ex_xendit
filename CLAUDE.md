@@ -32,16 +32,19 @@ Before a PR: coverage at 100%, credo clean, dialyzer clean (per README; CI runs 
 
 ## Architecture
 
-- `lib/ex_xendit.ex` — the only HTTP layer. Exposes `get/2,3`, `post/2,3`, `patch/2,3` (no DELETE yet). Each builds a `Req` request from `:base_url`, adds Basic auth from `:secret_key` (key as username, empty password), and returns `Req`'s `{:ok, %Req.Response{}}` untouched — no response parsing or error normalisation.
-- The optional `headers` map (typed as `ExXendit.headers()`) is translated into Xendit headers by `parse_headers/2`:
-  `:sub_account_id` → `for-user-id`, `:with_split_rule` → `with-split-rule`, `:idempotency_key` → `Idempotency-key`, `:x_api_version` → `x-api-version`, `:api_version` → `api-version`. A new Xendit header means adding a clause here and to the `@type headers` / `@typedoc`.
-- `lib/ex_xendit/*.ex` — one module per Xendit product (Customer, CreditCard, EWallet, Payout, Subscription, Transaction, XenPlatform, ForeignExchange). Functions are thin: build the path string, pipe into `ExXendit.get/post/patch` with `params` (map body, or query params for GET; `nil` for none) and `headers \\ %{}`.
-- Endpoint-specific required headers are set inside the product module, e.g. `ForeignExchange` uses `Map.put_new(headers, :api_version, "2025-06-06")` so callers can still override.
+Version 2 calls only Xendit's current APIs. Do not add a call to an endpoint Xendit marks legacy (check https://docs.xendit.co/llms.txt and the page itself).
+
+Two HTTP layers:
+
+- `lib/ex_xendit/client.ex` (`ExXendit.Client`): the layer for everything new. `get/2`, `post/4`, `patch/4` return `{:ok, map}` or `{:error, %ExXendit.Error{}}`. Options per call: `:secret_key`, `:base_url`, `:api_version` (default `"2024-11-11"`), `:for_user_id`, `:with_split_rule`, `:params`; app config is the fallback. Every write takes an idempotency key. Retries: GET on transport errors and 408/429/5xx, writes only on 429.
+- `lib/ex_xendit.ex` (`ExXendit`): the older layer, used only by `Customer`, `Transaction` and `ForeignExchange`. Returns `Req`'s `{:ok, %Req.Response{}}` untouched. `parse_headers/2` maps `:sub_account_id`, `:idempotency_key`, `:api_version` to headers.
+
+Modules on `ExXendit.Client`: `PaymentRequest`, `Payment`, `Refund` (Payments API v3), `Account`, `SplitRule` (xenPlatform), `Webhook` (token check and parser). They return structs (`%Payment{}`, `%Refund{}`, `%Account{}`, `%SplitRule{}`) with status atoms and the decoded body in `:raw`. Money is integer minor units everywhere; `ExXendit.Money` converts to the major units Xendit puts on the wire, and floats are refused as input. `ExXendit.Params` (internal) builds request bodies and checks ids before they go into a path.
 
 ### Conventions for new endpoints
 
-- `@moduledoc` links the Xendit docs section; each `@doc` lists `## Headers Parameters` / `## Body Parameters` with `*` marking required fields (copied from Xendit's docs).
-- Every public function has an `@spec` returning `{:ok, Req.Response.t()}` (dialyzer runs).
+- Build on `ExXendit.Client`; return a struct with a `from_map/1` that accepts any map and never raises (unknown status becomes `:unknown`, never `String.to_atom/1`).
+- `@moduledoc` links the Xendit docs page; every public function has `@doc` with an example and an `@spec` (dialyzer runs).
 - Record a CHANGELOG entry and bump `@version` in `mix.exs` for releases.
 
 ## Tests

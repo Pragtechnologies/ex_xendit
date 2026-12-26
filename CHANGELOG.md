@@ -2,25 +2,50 @@
 
 ## v2.0.0 (unreleased)
 
-The base for Xendit's Payments API v3, beside the existing modules, which
-keep working as before.
+Version 2 calls only Xendit's current APIs. Applications that still need the
+legacy e-wallet, card, subscription, payout or xenPlatform calls stay on 0.1.x.
 
-- Add `ExXendit.PaymentRequest` (`create/3`, `get/2`, `cancel/3`, `simulate/4`)
+### Removed (breaking)
+
+- `ExXendit.EWallet` (`/ewallets/charges`): use `ExXendit.PaymentRequest` and
+  `ExXendit.Refund`
+- `ExXendit.XenPlatform` (`POST /v2/accounts`, `/transfers`,
+  `/callback_urls`): use `ExXendit.Account` and `ExXendit.SplitRule`. Xendit
+  pauses transfers between accounts on 1 February 2027
+- `ExXendit.CreditCard` (`/credit_card_charges`), `ExXendit.Subscription`
+  (`/recurring/plans`) and `ExXendit.Payout`: their current-API versions are
+  not in this release yet
+- The `:x_api_version` and `:with_split_rule` keys of `t:ExXendit.headers/0`
+
+### Added: Payments API v3
+
+- `ExXendit.PaymentRequest` (`create/3`, `get/2`, `cancel/3`, `simulate/4`)
   for GCash (`GCASH`) and Maya (`PAYMAYA`) payments
-- Add `ExXendit.Payment` (`get/2`, `capture/4`, `cancel/3`, `redirect_url/2`)
+- `ExXendit.Payment` (`get/2`, `capture/4`, `cancel/3`, `redirect_url/2`)
   and the `%ExXendit.Payment{}` struct returned for payment requests and payments
-- Add `ExXendit.Refund` (`create/3`, `get/2`) on `/v3/refunds` and the
+- `ExXendit.Refund` (`create/3`, `get/2`) on `/v3/refunds` and the
   `%ExXendit.Refund{}` struct
-- Add `ExXendit.Webhook`: constant-time check of `x-callback-token`, parsing of
-  `payment.*`, `payment_request.expiry` and `refund.*` events into the same
-  structs, a deduplication key per event
-- Add `ExXendit.Error`, the one error value of the new modules, and
+- `ExXendit.Webhook`: constant-time check of `x-callback-token`, parsing of
+  `payment.*`, `payment_request.expiry`, `refund.*`, `account.verification`,
+  `account.suspected`, `account.suspended`, `account.cleared` and
+  `split.payment` events into structs, a deduplication key per event
+- `ExXendit.Error`, the one error value of the new modules, and
   `ExXendit.Client`, their HTTP layer: secret key, base URL and API version per
   call with the app config as fallback, retries only where safe
 - Amounts in the new modules are integers in minor units (`ExXendit.Money`)
 - Every write of the new modules requires an idempotency key
-- Mark `ExXendit.EWallet` and `ExXendit.CreditCard` as legacy in their docs
-  (no compiler warnings, no change in behaviour)
+
+### Added: xenPlatform
+
+- `ExXendit.Account`: `create/3` on the Accounts API v3 (`POST /v3/accounts`),
+  `get/2`, `list/1`, `update/4` and `get_verification/2`, and the
+  `%ExXendit.Account{}` struct
+- `ExXendit.SplitRule` (`create/3`, `get/2`): flat amounts in minor units,
+  percentages in basis points
+- `for_user_id:` and `with_split_rule:` options on every call of the new modules
+
+### Other
+
 - Add `:jason` as a direct dependency; raise the minimum versions of `:req`
   (0.5) and `:finch` (0.19)
 - Tests: ExVCR filters now reach the test processes, the Authorization header

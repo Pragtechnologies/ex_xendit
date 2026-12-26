@@ -85,8 +85,78 @@ Xendit does not sign webhooks: the token in `x-callback-token` is the only
 check, so always read the payment again. Xendit also does not deduplicate
 payment requests on the idempotency key; see `ExXendit.Client`.
 
-The older modules (`ExXendit.EWallet`, `ExXendit.CreditCard` and the others)
-call Xendit's legacy APIs and are unchanged.
+## xenPlatform: sub-accounts and split rules
+
+```elixir
+{:ok, account} =
+  ExXendit.Account.create(
+    %{
+      name: "Example Clinic",
+      email: "owner@example.com",
+      identity: %{country_of_incorporation: "PH", entity_type: "CORPORATION"}
+    },
+    "clinic-1001-account"
+  )
+
+{:ok, rule} =
+  ExXendit.SplitRule.create(
+    %{
+      name: "Platform fee 525 bps",
+      routes: [
+        %{
+          percent_bps: 525,
+          currency: "PHP",
+          destination_account_id: platform_business_id,
+          reference_id: "platform-fee"
+        }
+      ]
+    },
+    "split-rule-platform-fee-v1"
+  )
+
+# Take a payment for the sub-account; the fee goes to the platform when it settles.
+ExXendit.PaymentRequest.create(params, "order-1001-attempt-1",
+  for_user_id: account.id,
+  with_split_rule: rule.id
+)
+```
+
+## Version 2 calls no legacy Xendit API
+
+Version 2 removed `ExXendit.EWallet`, `ExXendit.CreditCard`,
+`ExXendit.Subscription`, `ExXendit.Payout` and `ExXendit.XenPlatform`. An
+application that still needs them stays on `{:ex_xendit, "~> 0.1"}`. Cards,
+subscriptions and payouts on Xendit's current APIs will come in later 2.x
+releases.
+
+### If you run a xenPlatform integration on 0.1.x: before 1 February 2027
+
+Source: https://docs.xendit.co/docs/xp-migration-guide and
+https://docs.xendit.co/docs/xenplatform-v3-api-migration-guide (read 26 Dec 2026).
+
+From 1 February 2027 Xendit supports only sub-accounts created through the
+Accounts API (`POST /v3/accounts`) and pauses moving funds between accounts
+(`/transfers`). Xendit does not migrate anything by itself. For a platform that
+creates `OWNED` sub-accounts and collects its fee with transfers:
+
+1. Give the API key the "Account Write" permission and set the "Account
+   Verification Status" webhook URL on the platform account.
+2. Create a new sub-account for every sub-merchant with
+   `ExXendit.Account.create/3`. Each one gets a new id and new API keys; the
+   transaction history and the activated payment methods do not carry over.
+3. Each sub-merchant verifies the account and accepts the terms in the Xendit
+   Dashboard (KYC can no longer be submitted by API). Take live payments for a
+   sub-account only after the `account.verification` webhook reports
+   `kyc_status: :passed`. That webhook is not sent again:
+   `ExXendit.Account.get_verification/2` is the fallback.
+4. Replace every fee transfer with a split rule (`ExXendit.SplitRule.create/3`)
+   and send its id with each payment (`with_split_rule:`). A refund does not
+   return the split.
+5. Handle the `account.suspended` family and `split.payment` webhooks.
+6. Withdraw or move the balance of the old `OWNED` accounts.
+
+The legacy account APIs cannot be used together with the Accounts API, so plan
+the switch per platform account, not per sub-merchant.
 
 ## Developers
 

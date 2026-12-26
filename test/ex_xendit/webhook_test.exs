@@ -1,11 +1,13 @@
 defmodule ExXendit.WebhookTest do
   use ExUnit.Case, async: true
 
+  alias ExXendit.Account
   alias ExXendit.Error
   alias ExXendit.Payment
   alias ExXendit.Refund
   alias ExXendit.Webhook
   alias ExXendit.Webhook.Event
+  alias ExXendit.Webhook.SplitPayment
 
   doctest ExXendit.Webhook
 
@@ -162,6 +164,66 @@ defmodule ExXendit.WebhookTest do
                Webhook.parse(fixture("refund_failed"))
     end
 
+    test "account events become Accounts, with the KYC status in the dedup key" do
+      assert {:ok,
+              %Event{
+                type: :account_verification,
+                id: id,
+                data: %Account{id: "00000000000000000000a001", kyc_status: :passed}
+              }} =
+               Webhook.parse(fixture("account_verification"))
+
+      assert id == "account.verification:00000000000000000000a001:PASSED"
+
+      assert {:ok,
+              %Event{
+                type: :account_suspended,
+                id: id,
+                data:
+                  %Account{status: :suspended, name: "Example Clinic", email: "owner@example.com"} =
+                    account
+              }} =
+               Webhook.parse(fixture("account_suspended"))
+
+      assert id == "account.suspended:00000000000000000000a001:SUSPENDED"
+      assert account.raw["reason"] == "FRAUD_PROMO_ABUSE"
+    end
+
+    test "split.payment becomes a SplitPayment" do
+      assert {:ok,
+              %Event{
+                type: :split_payment,
+                data: %SplitPayment{
+                  split_rule_id: "splitru_00000000-0000-4000-8000-000000000001",
+                  reference_id: "platform-fee",
+                  payment_id: "py-00000000-0000-4000-8000-000000000001",
+                  payment_reference_id: "wp032-fixture-1",
+                  source_account_id: "00000000000000000000a001",
+                  destination_account_id: "000000000000000000000001",
+                  status: :completed,
+                  amount: 6565,
+                  currency: "PHP",
+                  failure_code: nil
+                }
+              }} = Webhook.parse(fixture("split_payment"))
+
+      assert {:ok,
+              %Event{
+                data: %SplitPayment{
+                  status: :failed,
+                  failure_code: "INSUFFICIENT_BALANCE",
+                  amount: nil
+                }
+              }} =
+               Webhook.parse(%{
+                 "event" => "split.payment",
+                 "data" => %{"status" => "FAILED", "failure_code" => "INSUFFICIENT_BALANCE"}
+               })
+
+      assert {:ok, %Event{data: %SplitPayment{status: :unknown}}} =
+               Webhook.parse(%{"event" => "split.payment", "data" => %{}})
+    end
+
     test "a decoded map works like the raw body, for every known event" do
       for {name, type} <- [
             {"payment.capture", :payment_capture},
@@ -170,7 +232,12 @@ defmodule ExXendit.WebhookTest do
             {"payment.expiry", :payment_expiry},
             {"payment_request.expiry", :payment_request_expiry},
             {"refund.succeeded", :refund_succeeded},
-            {"refund.failed", :refund_failed}
+            {"refund.failed", :refund_failed},
+            {"account.verification", :account_verification},
+            {"account.suspected", :account_suspected},
+            {"account.suspended", :account_suspended},
+            {"account.cleared", :account_cleared},
+            {"split.payment", :split_payment}
           ] do
         assert {:ok, %Event{type: ^type, name: ^name}} =
                  Webhook.parse(%{"event" => name, "data" => %{}})
@@ -246,7 +313,7 @@ defmodule ExXendit.WebhookTest do
 
     defp key do
       Enum.random(
-        ~w(event data status currency request_amount amount captures capture_amount actions type
+        ~w(event data status currency kyc id split_rule_id identity public_profile request_amount amount captures capture_amount actions type
         descriptor value payment_id payment_request_id latest_payment_id refund_id metadata business_id created api_version x)
       )
     end
@@ -282,13 +349,8 @@ defmodule ExXendit.WebhookTest do
         data = Map.new(1..8, fn _ -> {key(), term(1)} end)
 
         name =
-          Enum.random([
-            "payment.capture",
-            "payment.failure",
-            "refund.succeeded",
-            "refund.failed",
-            "nope"
-          ])
+          Enum.random(~w(payment.capture payment.failure refund.succeeded refund.failed
+            account.verification account.suspended split.payment nope))
 
         body = %{"event" => name, "data" => data, "created" => term(3), "business_id" => term(3)}
 
@@ -296,6 +358,7 @@ defmodule ExXendit.WebhookTest do
 
         case Webhook.parse(body) do
           {:ok, %Event{data: %{amount: amount}}} -> assert is_nil(amount) or is_integer(amount)
+          {:ok, %Event{data: %Account{status: status}}} -> assert is_atom(status)
           {:error, %Error{kind: :unknown_event}} -> assert name == "nope"
         end
       end
@@ -303,7 +366,11 @@ defmodule ExXendit.WebhookTest do
 
     test "random bytes and damaged fixtures as the raw body" do
       fixtures =
-        Enum.map(~w(payment_capture payment_failure refund_succeeded refund_failed), &fixture/1)
+        Enum.map(
+          ~w(payment_capture payment_failure refund_succeeded refund_failed
+            account_verification account_suspended split_payment),
+          &fixture/1
+        )
 
       for _ <- 1..3000 do
         assert result_ok?(Webhook.parse(:rand.bytes(:rand.uniform(200))))

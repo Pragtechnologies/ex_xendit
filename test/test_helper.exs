@@ -10,8 +10,8 @@ defmodule ExXendit.Test.Cassette do
   Three things stop a real call in a normal run: the secret key is a
   placeholder, ExVCR is in strict mode, and the connection pool does not exist.
 
-  To record, run one file with `XENDIT_RECORD=1`. Only the Payments API v3
-  paths this library covers can then be reached, and only with a test-mode key.
+  To record, run one file with `XENDIT_RECORD=1`. Only the paths of the new
+  modules (payments, refunds, accounts, split rules) can then be reached, and only with a test-mode key.
   """
 
   @pool ExXendit.Test.RecordingPool
@@ -86,7 +86,8 @@ defmodule ExXendit.Test.Cassette do
 
   defp pool(url) do
     if recording?() and url.host == "api.xendit.co" and
-         url.path =~ ~r{\A/v3/(payment_requests|payments|refunds)(/|\z)},
+         url.path =~
+           ~r{\A/(v3/(payment_requests|payments|refunds|accounts)|v2/accounts|split_rules)(/|\z)},
        do: @pool,
        else: ExXendit.Test.NoNetwork
   end
