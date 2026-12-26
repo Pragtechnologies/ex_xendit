@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## v2.0.0 (unreleased)
+## v2.0.0 (2026-12-26)
 
 Version 2 calls only Xendit's current APIs. Applications that still need the
 legacy e-wallet, card, subscription, payout or xenPlatform calls stay on 0.1.x.
