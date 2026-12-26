@@ -87,7 +87,7 @@ defmodule ExXendit.Test.Cassette do
   defp pool(url) do
     if recording?() and url.host == "api.xendit.co" and
          url.path =~
-           ~r{\A/(v3/(payment_requests|payments|refunds|accounts|payment_tokens)|v2/accounts|split_rules|sessions|recurring/plans|customers)(/|\z)},
+           ~r{\A/(v3/(payment_requests|payments|refunds|accounts|payment_tokens|payouts)|balance|v2/accounts|split_rules|sessions|recurring/plans|customers)(/|\z)},
        do: @pool,
        else: ExXendit.Test.NoNetwork
   end

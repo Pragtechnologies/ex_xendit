@@ -1,0 +1,51 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/refunds?payment_id=py-419bcada-f8c9-441d-bdf1-1ceb8e16baa2",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "[{\"refund_id\":\"rfd-05b182fb-9700-82f3-aa52-a0115ee94a50\",\"reference_id\":\"wp031-gcash-1-refund\",\"business_id\":\"6163f373dac5503a0705b783\",\"payment_id\":\"py-419bcada-f8c9-441d-bdf1-1ceb8e16baa2\",\"status\":\"SUCCEEDED\",\"amount\":500.25,\"currency\":\"PHP\",\"channel_code\":\"GCASH\",\"reason\":\"REQUESTED_BY_CUSTOMER\",\"created\":\"2026-12-26T09:10:23.251Z\",\"updated\":\"2026-12-26T09:10:27.350Z\"}]",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:46:12 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "376",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"178-huOA8NSoy5zwPoeK/4JvNHysGQs\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "57",
+        "rate-limit-reset": "38.749",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2fa90300000000551ed54c4701fa37",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "493",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffd7f6cb3f75f6-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

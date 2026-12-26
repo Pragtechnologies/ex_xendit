@@ -299,6 +299,30 @@ defmodule ExXendit.WebhookTest do
       end
     end
 
+    test "payout events become Payouts" do
+      assert {:ok,
+              %Event{
+                id: "v3_payout.failed:po-00000000-0000-4000-8000-000000000001:FAILED",
+                type: :payout_failed,
+                data: %ExXendit.Payout{
+                  status: :failed,
+                  failure_code: "INVALID_DESTINATION",
+                  source_amount: 50_000,
+                  channel: "PH_GCASH"
+                }
+              }} = Webhook.parse(fixture("payout_failed"))
+
+      for {name, type} <- [
+            {"v3_payout.succeeded", :payout_succeeded},
+            {"v3_payout.reversed", :payout_reversed},
+            {"v3_payout.rejected", :payout_rejected},
+            {"v3_payout.pending_compliance", :payout_pending_compliance}
+          ] do
+        assert {:ok, %Event{type: ^type, name: ^name}} =
+                 Webhook.parse(%{"event" => name, "data" => %{"payout_id" => "po-1"}})
+      end
+    end
+
     test "a decoded map works like the raw body, for every known event" do
       for {name, type} <- [
             {"payment.capture", :payment_capture},

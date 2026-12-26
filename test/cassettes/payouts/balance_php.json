@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/balance?account_type=CASH&currency=PHP",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"balance\":2996520.46}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:45:23 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "22",
+        "connection": "keep-alive",
+        "etag": "W/\"16-soBSs0mtaTfV6kOtO+19dsEGgc8\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2fa8d30000000029ca4d2ef5fb9a84",
+        "server": "cloudflare",
+        "vary": "Origin,Accept-Encoding",
+        "x-envoy-upstream-service-time": "56",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffd6caedd6865d-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

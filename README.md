@@ -192,14 +192,52 @@ confirmed by the `recurring.plan.activated` webhook; each cycle reports with
 `recurring.cycle.*` events. Plans made with the legacy Subscriptions version
 (`2022-04-10`, payment methods `pm-...`) are not handled by version 2.
 
+## Payouts
+
+```elixir
+{:ok, balance} = ExXendit.Balance.get("PHP")   # integer minor units
+
+{:ok, payout} =
+  ExXendit.Payout.create(
+    %{
+      reference_id: "payout-2027-01-08-org-1001",
+      payout_details: %{source_currency: "PHP", destination_currency: "PHP", source_amount: 1_250_000},
+      recipient: %{
+        type: "INDIVIDUAL",
+        given_name: "Test",
+        surname: "Doctor",
+        relationship: "SUPPLIER",
+        address: %{country: "PH", city: "Cebu City", street_line_1: "1 Example Street"},
+        account_details: %{
+          currency: "PHP",
+          account_country: "PH",
+          account_holder_name: "Test Doctor",
+          account_number: "09170000000",
+          routing_type_1: "WALLET",
+          routing_value_1: "PH_GCASH"
+        }
+      },
+      source_of_fund: "BUSINESS_REVENUE",
+      purpose_code: "MEDICAL"
+    },
+    "payout-2027-01-08-org-1001"
+  )
+
+payout.status
+#=> :accepted; the result comes with the v3_payout.succeeded or v3_payout.failed webhook
+```
+
+An e-wallet payout is accepted only for a recipient of type `"INDIVIDUAL"`. A
+bank is `routing_type_1: "SWIFT"` with the bank's SWIFT code. Xendit honors
+the idempotency key on payouts: the same key and body return the first payout.
+
 ## Version 2 calls no legacy Xendit API
 
 Version 2 removed `ExXendit.EWallet`, `ExXendit.CreditCard`,
 `ExXendit.Payout`, `ExXendit.XenPlatform` and the legacy plan functions of
 `ExXendit.Subscription` (that module now speaks Subscriptions
 `api-version: 2026-01-01` only). An application that still needs them stays on
-`{:ex_xendit, "~> 0.1"}`. Payouts on Xendit's current API will come in a later
-2.x release.
+`{:ex_xendit, "~> 0.1"}`.
 
 ### If you run a xenPlatform integration on 0.1.x: before 1 February 2027
 

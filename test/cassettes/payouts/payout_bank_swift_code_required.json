@@ -1,0 +1,39 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"description\":\"WP034 test payout\",\"payout_details\":{\"source_currency\":\"PHP\",\"destination_currency\":\"PHP\",\"source_amount\":25050},\"purpose_code\":\"MEDICAL\",\"recipient\":{\"type\":\"BUSINESS\",\"address\":{\"country\":\"PH\",\"city\":\"Cebu City\",\"street_line_1\":\"1 Example Street\"},\"relationship\":\"SUPPLIER\",\"account_details\":{\"currency\":\"PHP\",\"account_country\":\"PH\",\"account_holder_name\":\"WP034 Test Clinic\",\"account_number\":\"000000001234\",\"routing_type_1\":\"SWIFT\",\"routing_value_1\":\"PH_BDO\"},\"business_name\":\"WP034 Test Clinic\"},\"reference_id\":\"wp034-payout-3\",\"source_of_fund\":\"BUSINESS_REVENUE\"}",
+      "url": "https://api.xendit.co/v3/payouts",
+      "headers": {
+        "api-version": "2025-09-01",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp034-payout-3",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"error_code\":\"API_VALIDATION_ERROR\",\"message\":\"Inputs are failing validation. The errors field contains details about which fields are violating validation\",\"errors\":[\"SWIFT code must be either 8 or 11 characters long\"]}\n",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:47:15 GMT",
+        "content-type": "application/json",
+        "content-length": "222",
+        "connection": "keep-alive",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "55",
+        "rate-limit-reset": "1.735",
+        "request-id": "6b2fa9430000000063310dbcf794975f",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "31",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffd9871ef88d72-HEL"
+      },
+      "status_code": 400
+    }
+  }
+]
