@@ -55,6 +55,19 @@ defmodule ExXendit.ClientTest do
       assert request.url.host == "api.xendit.co"
     end
 
+    test "a PATCH sends the body and the idempotency key" do
+      assert {:ok, _} =
+               Client.patch("/v2/accounts/a-1", %{"a" => 1}, "key-1", Stub.opts(200, %{}))
+
+      assert_received {:request, request}
+      assert request.method == :patch
+      assert header(request, "idempotency-key") == ["key-1"]
+      assert Jason.decode!(request.body) == %{"a" => 1}
+
+      assert {:error, %Error{code: "INVALID_IDEMPOTENCY_KEY"}} =
+               Client.patch("/v2/accounts/a-1", %{}, nil, Stub.opts(200, %{}))
+    end
+
     test "a POST without a body has none" do
       assert {:ok, _} = Client.post("/v3/payments/py-1/cancel", nil, "key-1", Stub.opts(200, %{}))
       assert_received {:request, request}
@@ -82,6 +95,9 @@ defmodule ExXendit.ClientTest do
 
       assert {:error, %Error{kind: :authentication, code: "MISSING_SECRET_KEY"}} =
                Client.post("/v3/refunds", %{}, "key-1")
+
+      assert {:error, %Error{kind: :authentication, code: "MISSING_SECRET_KEY"}} =
+               Client.patch("/v2/accounts/a-1", %{}, "key-1")
 
       assert {:error, %Error{kind: :authentication}} =
                Client.get("/v3/payments/py-1", secret_key: "")

@@ -17,6 +17,7 @@ defmodule ExXendit.Client do
     * `:api_version` - the `api-version` header. Default: `"2024-11-11"`
     * `:for_user_id` - the `for-user-id` header (xenPlatform sub-account)
     * `:with_split_rule` - the `with-split-rule` header
+    * `:params` - query parameters of a `GET`, as a keyword list or map
     * `:max_retries` - default `2`
     * `:retry_delay` - milliseconds, or a function of the retry count.
       Default: 500 ms, doubling
@@ -26,7 +27,7 @@ defmodule ExXendit.Client do
   ## Retries
 
   A `GET` is retried on a transport error and on HTTP 408, 429, 500, 502, 503
-  and 504. A `POST` is retried only on HTTP 429, where Xendit has refused the
+  and 504. A `POST` or `PATCH` is retried only on HTTP 429, where Xendit has refused the
   request before handling it. Nothing else is retried.
 
   ## Idempotency
@@ -52,6 +53,7 @@ defmodule ExXendit.Client do
           for_user_id: String.t(),
           with_split_rule: String.t(),
           idempotency_key: String.t(),
+          params: keyword() | map(),
           max_retries: non_neg_integer(),
           retry_delay: non_neg_integer() | (non_neg_integer() -> non_neg_integer()),
           receive_timeout: pos_integer(),
@@ -87,14 +89,28 @@ defmodule ExXendit.Client do
       #=> {:error, %ExXendit.Error{kind: :validation, code: "INVALID_IDEMPOTENCY_KEY"}}
   """
   @spec post(String.t(), map() | nil, String.t(), opts()) :: result()
-  def post(path, body, idempotency_key, opts \\ [])
+  def post(path, body, idempotency_key, opts \\ []),
+    do: write(:post, path, body, idempotency_key, opts)
 
-  def post(path, body, idempotency_key, opts)
-      when is_binary(idempotency_key) and byte_size(idempotency_key) in 1..255 do
-    request(:post, path, body, Keyword.put(opts, :idempotency_key, idempotency_key))
+  @doc """
+  Sends a `PATCH` request with a JSON body. Like `post/4`, it requires an
+  idempotency key.
+
+  ## Examples
+
+      ExXendit.Client.patch("/v2/accounts/5cafeb170a2b18519b1b8761", %{"email" => "new@example.com"}, "k-1")
+      #=> {:ok, %{"id" => "5cafeb170a2b18519b1b8761", ...}}
+  """
+  @spec patch(String.t(), map(), String.t(), opts()) :: result()
+  def patch(path, body, idempotency_key, opts \\ []),
+    do: write(:patch, path, body, idempotency_key, opts)
+
+  defp write(method, path, body, idempotency_key, opts)
+       when is_binary(idempotency_key) and byte_size(idempotency_key) in 1..255 do
+    request(method, path, body, Keyword.put(opts, :idempotency_key, idempotency_key))
   end
 
-  def post(_path, _body, _idempotency_key, _opts) do
+  defp write(_method, _path, _body, _idempotency_key, _opts) do
     {:error,
      Error.new(
        :validation,
@@ -134,6 +150,7 @@ defmodule ExXendit.Client do
       url: path,
       auth: {:basic, key <> ":"},
       headers: headers(opts),
+      params: Keyword.get(opts, :params, []),
       retry: retry(method),
       max_retries: Keyword.get(opts, :max_retries, 2),
       retry_delay: Keyword.get(opts, :retry_delay, &retry_delay/1),
@@ -172,7 +189,7 @@ defmodule ExXendit.Client do
     end
   end
 
-  defp retry(:post) do
+  defp retry(_write) do
     fn _request, result -> match?(%Req.Response{status: 429}, result) end
   end
 

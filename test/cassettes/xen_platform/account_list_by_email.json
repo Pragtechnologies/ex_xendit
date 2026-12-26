@@ -1,0 +1,38 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v2/accounts?limit=1&email=wp032-clinic%40example.com",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"data\":[],\"has_more\":false,\"links\":[]}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 10:19:23 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "39",
+        "connection": "keep-alive",
+        "etag": "W/\"27-4STCCJVJsBYYguHK1Gldrhij49k\"",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2f94ab00000000445deceb0753e697",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "52",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ff58ce7e10ed51-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

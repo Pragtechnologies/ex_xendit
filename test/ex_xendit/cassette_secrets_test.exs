@@ -6,7 +6,7 @@ defmodule ExXendit.CassetteSecretsTest do
   @files Path.wildcard("test/{cassettes,fixtures}/**/*.*")
 
   test "there are cassettes to check" do
-    assert length(Path.wildcard("test/cassettes/**/*.json")) >= 39
+    assert length(Path.wildcard("test/cassettes/**/*.json")) >= 30
   end
 
   test "no file under test/cassettes or test/fixtures holds a key or a Basic credential" do

@@ -1,0 +1,37 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/split_rules/splitru_4bff204c-af9d-4f56-9341-4c73e9606c5b",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"splitru_4bff204c-af9d-4f56-9341-4c73e9606c5b\",\"name\":\"WP032 platform fee\",\"description\":\"Platform fee of 525 basis points\",\"created_at\":\"2026-12-26T10:19:47.307955Z\",\"updated_at\":\"2026-12-26T10:19:47.307955Z\",\"routes\":[{\"currency\":\"PHP\",\"destination_account_id\":\"6163f373dac5503a0705b783\",\"reference_id\":\"platform-fee\",\"percent_amount\":5.25}]}\n",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 10:19:52 GMT",
+        "content-type": "application/json",
+        "content-length": "351",
+        "connection": "keep-alive",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2f94c800000000688eb49a04f68350",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "46",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ff598558e78db3-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

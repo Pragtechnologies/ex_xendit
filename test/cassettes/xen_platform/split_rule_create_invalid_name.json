@@ -1,0 +1,39 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"description\":\"5.25% to the platform\",\"name\":\"WP-032 platform fee\",\"routes\":[{\"currency\":\"PHP\",\"destination_account_id\":\"6163f373dac5503a0705b783\",\"percent_amount\":5.25,\"reference_id\":\"platform-fee\"}]}",
+      "url": "https://api.xendit.co/split_rules",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp032-split-rule-1",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"error_code\":\"API_VALIDATION_ERROR\",\"message\":\"Failed to validate the request, 2 errors occurred.\",\"errors\":[{\"path\":\"body.description\",\"message\":\"JSON string doesn't match the regular expression \\\"^[a-zA-Z0-9 ]+$\\\"\",\"doc_url\":\"https://developers.xendit.co/api-reference/#create-split-rule\"},{\"path\":\"body.name\",\"message\":\"JSON string doesn't match the regular expression \\\"^[a-zA-Z0-9 ]+$\\\"\",\"doc_url\":\"https://developers.xendit.co/api-reference/#create-split-rule\"}]}\n",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 10:19:28 GMT",
+        "content-type": "application/json",
+        "content-length": "471",
+        "connection": "keep-alive",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "request-id": "6b2f94b0000000003a0dc6485403d0f2",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "35",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ff58efd9b1ed51-HEL"
+      },
+      "status_code": 400
+    }
+  }
+]
