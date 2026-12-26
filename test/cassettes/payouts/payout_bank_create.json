@@ -1,0 +1,39 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"description\":\"WP034 test payout\",\"payout_details\":{\"source_currency\":\"PHP\",\"destination_currency\":\"PHP\",\"source_amount\":25050},\"purpose_code\":\"MEDICAL\",\"recipient\":{\"type\":\"BUSINESS\",\"address\":{\"country\":\"PH\",\"city\":\"Cebu City\",\"street_line_1\":\"1 Example Street\"},\"relationship\":\"SUPPLIER\",\"account_details\":{\"currency\":\"PHP\",\"account_country\":\"PH\",\"account_holder_name\":\"WP034 Test Clinic\",\"account_number\":\"000000001234\",\"routing_type_1\":\"SWIFT\",\"routing_value_1\":\"BNORPHMM\"},\"business_name\":\"WP034 Test Clinic\"},\"reference_id\":\"wp034-payout-3\",\"source_of_fund\":\"BUSINESS_REVENUE\"}",
+      "url": "https://api.xendit.co/v3/payouts",
+      "headers": {
+        "api-version": "2025-09-01",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp034-payout-3b",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"po-5dbe7ab6-b72d-438b-9430-441c3217c08c\",\"payout_id\":\"po-5dbe7ab6-b72d-438b-9430-441c3217c08c\",\"status\":\"ACCEPTED\",\"reference_id\":\"wp034-payout-3\",\"type\":\"B2B\",\"source_currency\":\"PHP\",\"destination_currency\":\"PHP\",\"destination_amount\":25050,\"recipient\":{\"type\":\"BUSINESS\",\"business_name\":\"WP034 Test Clinic\",\"details\":{},\"address\":{\"country\":\"PH\",\"city\":\"Cebu City\",\"street_line_1\":\"1 Example Street\"},\"account_details\":{\"currency\":\"PHP\",\"account_holder_name\":\"WP034 Test Clinic\",\"account_number\":\"000000001234\",\"routing_type_1\":\"SWIFT\",\"routing_value_1\":\"BNORPHMM\",\"account_country\":\"PH\"},\"relationship\":\"SUPPLIER\"},\"underlying_documents\":null,\"source_of_fund\":\"BUSINESS_REVENUE\",\"purpose_code\":\"MEDICAL\",\"description\":\"WP034 test payout\",\"created\":\"2026-12-26T11:47:34.137933915Z\",\"updated\":\"2026-12-26T11:47:34.137933915Z\",\"estimated_arrival_time\":\"2026-12-26T12:02:34Z\",\"business_id\":\"6163f373dac5503a0705b783\"}\n",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:47:34 GMT",
+        "content-type": "application/json",
+        "content-length": "922",
+        "connection": "keep-alive",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "54",
+        "rate-limit-reset": "1.856",
+        "request-id": "6b2fa956000000001673ccb2c9891e7f",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "109",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffd9f948e68db7-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

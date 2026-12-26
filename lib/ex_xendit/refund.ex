@@ -126,6 +126,25 @@ defmodule ExXendit.Refund do
   end
 
   @doc """
+  Lists the refunds of a payment (`py-...`). Xendit has no lookup by your own
+  `reference_id`; to find out whether a refund you sent arrived, list the
+  payment's refunds and compare `reference_id`. There is no paging.
+
+  ## Examples
+
+      ExXendit.Refund.list("py-1402feb0-bb79-47ae-9d1e-e69394d3949c")
+      #=> {:ok, [%ExXendit.Refund{reference_id: "refund-1001", status: :succeeded, ...}]}
+  """
+  @spec list(String.t(), Client.opts()) :: {:ok, [t()]} | {:error, Error.t()}
+  def list(payment_id, opts \\ []) do
+    with {:ok, id} <- Params.id(payment_id),
+         opts = Keyword.put(opts, :params, payment_id: id),
+         {:ok, body} <- Client.get("/v3/refunds", opts) do
+      {:ok, for(%{} = refund <- List.wrap(body["data"]), do: from_map(refund))}
+    end
+  end
+
+  @doc """
   Builds the struct from a decoded Xendit refund. It accepts any map and never
   raises: what cannot be read becomes `nil`.
 

@@ -1,0 +1,39 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "{\"description\":\"WP034 test payout\",\"payout_details\":{\"source_currency\":\"PHP\",\"destination_currency\":\"PHP\",\"source_amount\":10000},\"purpose_code\":\"MEDICAL\",\"recipient\":{\"type\":\"INDIVIDUAL\",\"address\":{\"country\":\"PH\",\"city\":\"Cebu City\",\"street_line_1\":\"1 Example Street\"},\"given_name\":\"Test\",\"surname\":\"Doctor\",\"relationship\":\"SUPPLIER\",\"account_details\":{\"currency\":\"PHP\",\"account_country\":\"PH\",\"account_holder_name\":\"Test Doctor\",\"account_number\":\"09170000001\",\"routing_type_1\":\"WALLET\",\"routing_value_1\":\"PH_GCASH\"}},\"reference_id\":\"wp034-payout-1\",\"source_of_fund\":\"BUSINESS_REVENUE\"}",
+      "url": "https://api.xendit.co/v3/payouts",
+      "headers": {
+        "api-version": "2025-09-01",
+        "authorization": "***",
+        "content-type": "application/json",
+        "idempotency-key": "wp034-payout-1",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "post",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"po-f3286824-05fa-4102-8912-e53dbd695d31\",\"payout_id\":\"po-f3286824-05fa-4102-8912-e53dbd695d31\",\"status\":\"ROUTING\",\"reference_id\":\"wp034-payout-1\",\"type\":\"B2C\",\"source_currency\":\"PHP\",\"destination_currency\":\"PHP\",\"destination_amount\":10000,\"sender\":{\"type\":\"BUSINESS\",\"business_name\":\"Your Business Name\",\"details\":{\"date_of_incorporation\":\"2000-01-01\",\"registration_number\":\"REG12345\",\"business_phone_number\":\"+651234567890\",\"nature_of_business\":\"Your nature of business\"},\"address\":{\"country\":\"SG\",\"province_state\":\"Singapore\",\"city\":\"Singapore\",\"street_line_1\":\"Your street address 1\",\"street_line_2\":\"Your street address 2\",\"postal_code\":\"123456\"}},\"recipient\":{\"type\":\"INDIVIDUAL\",\"given_name\":\"Test\",\"surname\":\"Doctor\",\"details\":{},\"address\":{\"country\":\"PH\",\"city\":\"Cebu City\",\"street_line_1\":\"1 Example Street\"},\"account_details\":{\"currency\":\"PHP\",\"account_holder_name\":\"Test Doctor\",\"account_number\":\"09170000001\",\"routing_type_1\":\"WALLET\",\"routing_value_1\":\"PH_GCASH\",\"account_country\":\"PH\"},\"relationship\":\"SUPPLIER\"},\"underlying_documents\":null,\"source_of_fund\":\"BUSINESS_REVENUE\",\"purpose_code\":\"MEDICAL\",\"description\":\"WP034 test payout\",\"created\":\"2026-12-26T11:46:36.010242Z\",\"updated\":\"2026-12-26T11:46:36.773129Z\",\"estimated_arrival_time\":\"2026-12-26T12:01:35Z\",\"business_id\":\"6163f373dac5503a0705b783\"}\n",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:47:05 GMT",
+        "content-type": "application/json",
+        "content-length": "1327",
+        "connection": "keep-alive",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "57",
+        "rate-limit-reset": "12.57",
+        "request-id": "6b2fa9380000000020722a09af76cf78",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "99",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffd9435c388d72-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

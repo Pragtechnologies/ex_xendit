@@ -63,7 +63,8 @@ defmodule ExXendit.Client do
   @type result :: {:ok, map()} | {:error, Error.t()}
 
   @doc """
-  Sends a `GET` request and returns the decoded JSON object.
+  Sends a `GET` request and returns the decoded JSON object. An answer that is
+  a bare JSON array comes back as `%{"data" => list}`.
 
   ## Examples
 
@@ -197,6 +198,11 @@ defmodule ExXendit.Client do
 
   defp result({:ok, %Req.Response{status: status, body: %{} = body}}) when status in 200..299,
     do: {:ok, body}
+
+  # A few list endpoints answer with a bare JSON array.
+  defp result({:ok, %Req.Response{status: status, body: body}})
+       when status in 200..299 and is_list(body),
+       do: {:ok, %{"data" => body}}
 
   defp result({:ok, %Req.Response{status: status, body: body}}) when status in 200..299 do
     {:error,

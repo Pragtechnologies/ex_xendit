@@ -43,6 +43,11 @@ defmodule ExXendit.Webhook do
   | `recurring.cycle.succeeded`  | `:recurring_cycle_succeeded`  | `%ExXendit.Subscription.Cycle{}` |
   | `recurring.cycle.failed`     | `:recurring_cycle_failed`     | `%ExXendit.Subscription.Cycle{}` |
   | `recurring.cycle.force_attempt_failed` | `:recurring_cycle_force_attempt_failed` | `%ExXendit.Subscription.Cycle{}` |
+  | `v3_payout.succeeded`          | `:payout_succeeded`          | `%ExXendit.Payout{}` |
+  | `v3_payout.failed`             | `:payout_failed`             | `%ExXendit.Payout{}` |
+  | `v3_payout.reversed`           | `:payout_reversed`           | `%ExXendit.Payout{}` |
+  | `v3_payout.rejected`           | `:payout_rejected`           | `%ExXendit.Payout{}` |
+  | `v3_payout.pending_compliance` | `:payout_pending_compliance` | `%ExXendit.Payout{}` |
 
   For `account.verification` read `data.kyc_status`; take live payments for a
   sub-account only after `:passed`. Xendit does not resend this event: use
@@ -79,6 +84,7 @@ defmodule ExXendit.Webhook do
   alias ExXendit.Money
   alias ExXendit.Params
   alias ExXendit.Payment
+  alias ExXendit.Payout
   alias ExXendit.PaymentToken
   alias ExXendit.Refund
   alias ExXendit.Session
@@ -171,6 +177,11 @@ defmodule ExXendit.Webhook do
             | :recurring_cycle_succeeded
             | :recurring_cycle_failed
             | :recurring_cycle_force_attempt_failed
+            | :payout_succeeded
+            | :payout_failed
+            | :payout_reversed
+            | :payout_rejected
+            | :payout_pending_compliance
 
     @type t :: %__MODULE__{
             id: String.t(),
@@ -184,7 +195,8 @@ defmodule ExXendit.Webhook do
               | ExXendit.Session.t()
               | ExXendit.PaymentToken.t()
               | ExXendit.Subscription.t()
-              | ExXendit.Subscription.Cycle.t(),
+              | ExXendit.Subscription.Cycle.t()
+              | ExXendit.Payout.t(),
             business_id: String.t() | nil,
             created: String.t() | nil,
             api_version: String.t() | nil,
@@ -219,7 +231,12 @@ defmodule ExXendit.Webhook do
     "recurring.cycle.retrying" => {:recurring_cycle_retrying, :cycle},
     "recurring.cycle.succeeded" => {:recurring_cycle_succeeded, :cycle},
     "recurring.cycle.failed" => {:recurring_cycle_failed, :cycle},
-    "recurring.cycle.force_attempt_failed" => {:recurring_cycle_force_attempt_failed, :cycle}
+    "recurring.cycle.force_attempt_failed" => {:recurring_cycle_force_attempt_failed, :cycle},
+    "v3_payout.succeeded" => {:payout_succeeded, :payout},
+    "v3_payout.failed" => {:payout_failed, :payout},
+    "v3_payout.reversed" => {:payout_reversed, :payout},
+    "v3_payout.rejected" => {:payout_rejected, :payout},
+    "v3_payout.pending_compliance" => {:payout_pending_compliance, :payout}
   }
 
   @type headers :: [{String.t(), String.t() | [String.t()]}] | %{String.t() => term()}
@@ -317,6 +334,7 @@ defmodule ExXendit.Webhook do
   defp data(:payment_token, data), do: PaymentToken.from_map(data)
   defp data(:plan, data), do: Subscription.from_map(data)
   defp data(:cycle, data), do: Cycle.from_map(data)
+  defp data(:payout, data), do: Payout.from_map(data)
 
   defp data(:split_payment, data) do
     currency = Params.string(data["currency"])

@@ -17,7 +17,8 @@ legacy e-wallet, card, subscription, payout or xenPlatform calls stay on 0.1.x.
 - The legacy plan functions of `ExXendit.Subscription` (`/recurring/plans`
   with `api-version: 2022-04-10`, schedules, payment methods): the module now
   speaks `api-version: 2026-01-01` only
-- `ExXendit.Payout`: its current-API version is not in this release yet
+- The legacy `ExXendit.Payout` functions (`/v2/payouts`, payout channels):
+  the module now speaks Payouts v3 only
 - The `:x_api_version` and `:with_split_rule` keys of `t:ExXendit.headers/0`
 
 ### Added: Payments API v3
@@ -70,6 +71,17 @@ legacy e-wallet, card, subscription, payout or xenPlatform calls stay on 0.1.x.
   creates a payment token from a card number.
 - `items[].net_unit_amount` is converted from integer minor units like
   `amount`.
+
+### Added: payouts
+
+- `ExXendit.Payout` (`create/3`, `get/2`, `cancel/3`) on Payouts v3
+  (`/v3/payouts`, `api-version: 2025-09-01`), amounts in integer minor units.
+- Webhook events `v3_payout.succeeded`, `.failed`, `.reversed`, `.rejected`
+  and `.pending_compliance`.
+- `ExXendit.Balance.get/2`: the account balance in integer minor units.
+- `ExXendit.Refund.list/2`: the refunds of a payment, to find a refund by your
+  own `reference_id`.
+- `ExXendit.Client` returns a bare JSON array as `%{"data" => list}`.
 
 ### Other
 
