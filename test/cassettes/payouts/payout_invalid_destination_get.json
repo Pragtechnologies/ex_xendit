@@ -1,0 +1,37 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/payouts/po-5b19c198-a2af-477b-90f0-b47c98a23076",
+      "headers": {
+        "api-version": "2025-09-01",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"id\":\"po-5b19c198-a2af-477b-90f0-b47c98a23076\",\"payout_id\":\"po-5b19c198-a2af-477b-90f0-b47c98a23076\",\"status\":\"FAILED\",\"reference_id\":\"wp034-payout-2\",\"type\":\"B2C\",\"source_currency\":\"PHP\",\"destination_currency\":\"PHP\",\"destination_amount\":10000,\"sender\":{\"type\":\"BUSINESS\",\"business_name\":\"Your Business Name\",\"details\":{\"date_of_incorporation\":\"2000-01-01\",\"registration_number\":\"REG12345\",\"business_phone_number\":\"+651234567890\",\"nature_of_business\":\"Your nature of business\"},\"address\":{\"country\":\"SG\",\"province_state\":\"Singapore\",\"city\":\"Singapore\",\"street_line_1\":\"Your street address 1\",\"street_line_2\":\"Your street address 2\",\"postal_code\":\"123456\"}},\"recipient\":{\"type\":\"INDIVIDUAL\",\"given_name\":\"Test\",\"surname\":\"Doctor\",\"details\":{},\"address\":{\"country\":\"PH\",\"city\":\"Cebu City\",\"street_line_1\":\"1 Example Street\"},\"account_details\":{\"currency\":\"PHP\",\"account_holder_name\":\"Test Doctor\",\"account_number\":\"121212\",\"routing_type_1\":\"WALLET\",\"routing_value_1\":\"PH_GCASH\",\"account_country\":\"PH\"},\"relationship\":\"SUPPLIER\"},\"underlying_documents\":null,\"source_of_fund\":\"BUSINESS_REVENUE\",\"purpose_code\":\"MEDICAL\",\"description\":\"WP034 test payout\",\"created\":\"2026-12-26T11:47:10.507362Z\",\"updated\":\"2026-12-26T11:50:08.891613Z\",\"estimated_arrival_time\":\"2026-12-26T12:02:10Z\",\"failure_code\":\"INVALID_DESTINATION\",\"business_id\":\"6163f373dac5503a0705b783\"}\n",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 11:54:29 GMT",
+        "content-type": "application/json",
+        "content-length": "1358",
+        "connection": "keep-alive",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "58",
+        "rate-limit-reset": "54.6",
+        "request-id": "6b2faaf5000000005fb9e4c768ea607a",
+        "server": "cloudflare",
+        "vary": "Origin",
+        "x-envoy-upstream-service-time": "30",
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a6ffe41d28b4af18-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

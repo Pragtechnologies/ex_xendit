@@ -8,7 +8,11 @@ defmodule ExXendit.Payout do
   Every function here sends `api-version: 2025-09-01` unless you pass another
   `:api_version`. The secret key needs the Money-out permission.
 
-  A payout is not final when `create/3` answers. Wait for the
+  A payout is not final when `create/3` answers: it starts as `:accepted`,
+  passes `:routing` and `:requested`, and ends as `:succeeded` or `:failed`
+  (in test mode about three and a half minutes later, earlier than
+  `estimated_arrival_time` says). A wrong account is reported only then, as
+  `failure_code`, not by `create/3`. Wait for the
   `v3_payout.succeeded` or `v3_payout.failed` webhook (see `ExXendit.Webhook`)
   or read the payout again. A `:succeeded` payout can still become
   `:reversed` later when the bank sends the money back.

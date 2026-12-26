@@ -109,6 +109,35 @@ defmodule ExXendit.PayoutsLiveTest do
                  "wp034-payout-1"
                )
     end
+
+    # Final about three and a half minutes after the request.
+    use_cassette "payout_gcash_get_final" do
+      assert {:ok,
+              %Payout{
+                id: @gcash,
+                status: :succeeded,
+                failure_code: nil,
+                destination_amount: 10_000,
+                processor_reference: "SIMULATED_PARTNER_REFERENCE_" <> _
+              }} = Payout.get(@gcash)
+    end
+  end
+
+  test "Xendit's test account number 121212 fails as an invalid destination" do
+    use_cassette "payout_invalid_destination_create" do
+      assert {:ok, %Payout{id: @bad, status: :accepted, failure_code: nil}} =
+               Payout.create(params("wp034-payout-2", person("121212"), 10_000), "wp034-payout-2")
+    end
+
+    use_cassette "payout_invalid_destination_get" do
+      assert {:ok,
+              %Payout{
+                id: @bad,
+                status: :failed,
+                failure_code: "INVALID_DESTINATION",
+                processor_reference: nil
+              }} = Payout.get(@bad)
+    end
   end
 
   test "an e-wallet payout to a business is refused" do
@@ -160,6 +189,11 @@ defmodule ExXendit.PayoutsLiveTest do
                  ),
                  "wp034-payout-3b"
                )
+    end
+
+    use_cassette "payout_bank_get" do
+      assert {:ok, %Payout{id: @bank, status: :succeeded, destination_amount: 25_050}} =
+               Payout.get(@bank)
     end
   end
 
