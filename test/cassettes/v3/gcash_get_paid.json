@@ -1,0 +1,54 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/payment_requests/pr-52d45437-eaf0-4f1a-852a-9a6fbd829e5d",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_request_id\":\"pr-52d45437-eaf0-4f1a-852a-9a6fbd829e5d\",\"country\":\"PH\",\"currency\":\"PHP\",\"business_id\":\"6163f373dac5503a0705b783\",\"reference_id\":\"wp031-gcash-1\",\"description\":\"WP-031 test payment\",\"metadata\":{\"purpose\":\"wp031-cassette\"},\"created\":\"2026-12-26T09:06:31.806Z\",\"updated\":\"2026-12-26T09:06:31.905Z\",\"status\":\"SUCCEEDED\",\"capture_method\":\"AUTOMATIC\",\"latest_payment_id\":\"py-419bcada-f8c9-441d-bdf1-1ceb8e16baa2\",\"channel_code\":\"GCASH\",\"request_amount\":1250.5,\"channel_properties\":{\"success_return_url\":\"https://example.com/wp031/success\",\"failure_return_url\":\"https://example.com/wp031/failure\"},\"type\":\"PAY\",\"actions\":[]}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 09:10:21 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "640",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"280-ih0ZYO01v1u5W5NiwScaJkDKhmo\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "58",
+        "rate-limit-reset": "47.548",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2f847d0000000028fe0c887960cce5",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "50",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "content-security-policy-report-only": "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=UkAM8u0QuD88lNiU96eQYJlwtQYPbvIjU0xhwkvnpw8-1798276221.4641361-1.0.1.1-xtUdlupG10TQgZ4BtXOl1SI1VVloNLkXz1q4EXNa8AFgQId.FqTf3yA5b3Mi9d8Mhydu8dXJe_NonyB3r4lUJxnvqAwarIsuGTd3vSLqCWmqWhPThSadcO0TjzUygt4P_xOVmzW0JsiLesA_yjjDaKfLpOzaXp6nPhfLMrpQysw; report-to cf-csp-endpoint",
+        "cf-cache-status": "DYNAMIC",
+        "report-to": "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=UkAM8u0QuD88lNiU96eQYJlwtQYPbvIjU0xhwkvnpw8-1798276221.4641361-1.0.1.1-xtUdlupG10TQgZ4BtXOl1SI1VVloNLkXz1q4EXNa8AFgQId.FqTf3yA5b3Mi9d8Mhydu8dXJe_NonyB3r4lUJxnvqAwarIsuGTd3vSLqCWmqWhPThSadcO0TjzUygt4P_xOVmzW0JsiLesA_yjjDaKfLpOzaXp6nPhfLMrpQysw\"}]}",
+        "reporting-endpoints": "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=UkAM8u0QuD88lNiU96eQYJlwtQYPbvIjU0xhwkvnpw8-1798276221.4641361-1.0.1.1-xtUdlupG10TQgZ4BtXOl1SI1VVloNLkXz1q4EXNa8AFgQId.FqTf3yA5b3Mi9d8Mhydu8dXJe_NonyB3r4lUJxnvqAwarIsuGTd3vSLqCWmqWhPThSadcO0TjzUygt4P_xOVmzW0JsiLesA_yjjDaKfLpOzaXp6nPhfLMrpQysw\"",
+        "cf-ray": "a6fef3b02dae8d85-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

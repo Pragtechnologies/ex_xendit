@@ -1,0 +1,55 @@
+[
+  {
+    "request": {
+      "options": [],
+      "body": "",
+      "url": "https://api.xendit.co/v3/payment_requests/pr-52d45437-eaf0-4f1a-852a-9a6fbd829e5d",
+      "headers": {
+        "api-version": "2024-11-11",
+        "authorization": "***",
+        "user-agent": "req/0.7.5"
+      },
+      "method": "get",
+      "request_body": ""
+    },
+    "response": {
+      "binary": false,
+      "type": "ok",
+      "body": "{\"payment_request_id\":\"pr-52d45437-eaf0-4f1a-852a-9a6fbd829e5d\",\"country\":\"PH\",\"currency\":\"PHP\",\"business_id\":\"6163f373dac5503a0705b783\",\"reference_id\":\"wp031-gcash-1\",\"description\":\"WP-031 test payment\",\"metadata\":{\"purpose\":\"wp031-cassette\"},\"created\":\"2026-12-26T09:06:31.806Z\",\"updated\":\"2026-12-26T09:06:31.905Z\",\"status\":\"REQUIRES_ACTION\",\"capture_method\":\"AUTOMATIC\",\"channel_code\":\"GCASH\",\"request_amount\":1250.5,\"channel_properties\":{\"success_return_url\":\"https://example.com/wp031/success\",\"failure_return_url\":\"https://example.com/wp031/failure\"},\"type\":\"PAY\",\"actions\":[{\"type\":\"REDIRECT_CUSTOMER\",\"descriptor\":\"WEB_URL\",\"value\":\"https://ewallet-mock-connector.xendit.co/v1/ewallet_connector/checkouts?token=dcno75tat0is7390t700\"}]}",
+      "headers": {
+        "date": "Sat, 26 Dec 2026 09:06:32 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "744",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "*",
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "etag": "W/\"2e8-7xpjKyh2B4j/QZdVuj9F80imZcA\"",
+        "origin-agent-cluster": "?1",
+        "rate-limit-limit": "60",
+        "rate-limit-remaining": "59",
+        "rate-limit-reset": "60",
+        "referrer-policy": "no-referrer",
+        "request-id": "6b2f839800000000704a98abfaf57e53",
+        "server": "cloudflare",
+        "strict-transport-security": "max-age=15552000; includeSubDomains",
+        "vary": "Origin,Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-envoy-upstream-service-time": "50",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "content-security-policy-report-only": "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=UDEAMLW2oP6u8yZ0Rkr61cwVD7a21sXI2S.ahKmDi4c-1798275992.1028545-1.0.1.1-QeAM6kgPEgZ7utBzdxH3n1W8odVQ1ZjEGGj6.hAY1uuYaA.NC2dGBgo4U6KCsgdSHc9u27PbG1Ox4_8Kh5pzvZHZS9nyL_bkeIoTi2MUT69PGlNsxTK06ZnrgzTdBflAjaurt_NZ1DEbYDz9a4886HwF8yzYSMtVDCcr34MC6Zw; report-to cf-csp-endpoint",
+        "cf-cache-status": "DYNAMIC",
+        "set-cookie": "__cf_bm=aRTRIhwzF.1upoIJrlFm3KvYiUvK4_aglOyu16_BFGs-1798275992.1028545-1.0.1.1-fMLm9ZGjq5XL7HKb.1E5k1FAV7.HqFIclQXy.Wcf6KRh1Kzb.b1W4mgd.tN7XueIuJEGbwDTuQmNrdpq7W_WM4zX9ZjmTZ.uXmvNXjp0d3IjXZ3CmU0ABYkLqJKqte8o; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=xendit.co; Expires=Sat, 26 Dec 2026 09:36:32 GMT",
+        "report-to": "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=UDEAMLW2oP6u8yZ0Rkr61cwVD7a21sXI2S.ahKmDi4c-1798275992.1028545-1.0.1.1-QeAM6kgPEgZ7utBzdxH3n1W8odVQ1ZjEGGj6.hAY1uuYaA.NC2dGBgo4U6KCsgdSHc9u27PbG1Ox4_8Kh5pzvZHZS9nyL_bkeIoTi2MUT69PGlNsxTK06ZnrgzTdBflAjaurt_NZ1DEbYDz9a4886HwF8yzYSMtVDCcr34MC6Zw\"}]}",
+        "reporting-endpoints": "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=UDEAMLW2oP6u8yZ0Rkr61cwVD7a21sXI2S.ahKmDi4c-1798275992.1028545-1.0.1.1-QeAM6kgPEgZ7utBzdxH3n1W8odVQ1ZjEGGj6.hAY1uuYaA.NC2dGBgo4U6KCsgdSHc9u27PbG1Ox4_8Kh5pzvZHZS9nyL_bkeIoTi2MUT69PGlNsxTK06ZnrgzTdBflAjaurt_NZ1DEbYDz9a4886HwF8yzYSMtVDCcr34MC6Zw\"",
+        "cf-ray": "a6feee16ae716135-HEL"
+      },
+      "status_code": 200
+    }
+  }
+]

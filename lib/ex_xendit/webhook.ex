@@ -1,0 +1,274 @@
+defmodule ExXendit.Webhook do
+  @moduledoc """
+  Verifies and parses the webhooks of Xendit's Payments API v3.
+
+  Docs: https://docs.xendit.co/docs/handling-webhooks and
+  https://docs.xendit.co/apidocs/payment-webhook-notification
+
+  Xendit does not sign its webhooks. The only proof of origin is the static
+  token of your account in the `x-callback-token` header, so:
+
+    * compare the token in constant time (`verify_token/2` does),
+    * treat the event as a hint and read the payment or refund again from
+      Xendit before you deliver anything,
+    * expect the same event more than once and in any order; store
+      `event.id` and skip what you have seen (`construct_event/3` with
+      `:seen?`).
+
+  ## Events
+
+  | Xendit event             | `:type`                   | `:data`               |
+  | ------------------------ | ------------------------- | --------------------- |
+  | `payment.capture`        | `:payment_capture`        | `%ExXendit.Payment{}` |
+  | `payment.authorization`  | `:payment_authorization`  | `%ExXendit.Payment{}` |
+  | `payment.failure`        | `:payment_failure`        | `%ExXendit.Payment{}` |
+  | `payment.expiry`         | `:payment_expiry`         | `%ExXendit.Payment{}` |
+  | `payment_request.expiry` | `:payment_request_expiry` | `%ExXendit.Payment{}` |
+  | `refund.succeeded`       | `:refund_succeeded`       | `%ExXendit.Refund{}`  |
+  | `refund.failed`          | `:refund_failed`          | `%ExXendit.Refund{}`  |
+
+  Any other event is `{:error, %ExXendit.Error{kind: :unknown_event}}`.
+  Answer Xendit with HTTP 200 for those too, or it will retry for a day.
+
+  ## In a Phoenix controller
+
+  Read the raw body or the parsed params; both work.
+
+      def xendit(conn, params) do
+        case ExXendit.Webhook.construct_event(params, conn.req_headers,
+               callback_token: token_of_this_cell,
+               seen?: &MyApp.Payments.webhook_seen?/1
+             ) do
+          {:ok, event} -> MyApp.Payments.enqueue(event); send_resp(conn, 200, "")
+          {:duplicate, _event} -> send_resp(conn, 200, "")
+          {:error, %ExXendit.Error{kind: :invalid_token}} -> send_resp(conn, 401, "")
+          {:error, %ExXendit.Error{kind: :unknown_event}} -> send_resp(conn, 200, "")
+          {:error, _error} -> send_resp(conn, 400, "")
+        end
+      end
+  """
+
+  alias ExXendit.Error
+  alias ExXendit.Params
+  alias ExXendit.Payment
+  alias ExXendit.Refund
+
+  defmodule Event do
+    @moduledoc """
+    A parsed Xendit webhook.
+
+      * `:id` - the key to deduplicate on: the `webhook-id` header when Xendit
+        sends one, otherwise built from the event name, the id of the object
+        and its status (for example
+        `"payment.capture:py-...:SUCCEEDED"`)
+      * `:type` - the event as an atom, see `ExXendit.Webhook`
+      * `:name` - the event name as sent by Xendit
+      * `:data` - `%ExXendit.Payment{}` or `%ExXendit.Refund{}`
+      * `:business_id`, `:created`, `:api_version` - from the envelope
+      * `:raw` - the decoded body
+    """
+
+    @type type ::
+            :payment_capture
+            | :payment_authorization
+            | :payment_failure
+            | :payment_expiry
+            | :payment_request_expiry
+            | :refund_succeeded
+            | :refund_failed
+
+    @type t :: %__MODULE__{
+            id: String.t(),
+            type: type(),
+            name: String.t(),
+            data: ExXendit.Payment.t() | ExXendit.Refund.t(),
+            business_id: String.t() | nil,
+            created: String.t() | nil,
+            api_version: String.t() | nil,
+            raw: map()
+          }
+
+    @enforce_keys [:id, :type, :name, :data]
+    defstruct [:id, :type, :name, :data, :business_id, :created, :api_version, raw: %{}]
+  end
+
+  @events %{
+    "payment.capture" => {:payment_capture, :payment},
+    "payment.authorization" => {:payment_authorization, :payment},
+    "payment.failure" => {:payment_failure, :payment},
+    "payment.expiry" => {:payment_expiry, :payment},
+    "payment_request.expiry" => {:payment_request_expiry, :payment},
+    "refund.succeeded" => {:refund_succeeded, :refund},
+    "refund.failed" => {:refund_failed, :refund}
+  }
+
+  @type headers :: [{String.t(), String.t() | [String.t()]}] | %{String.t() => term()}
+
+  @doc """
+  Compares the token Xendit sent with the one you expect, in constant time.
+
+  ## Examples
+
+      iex> ExXendit.Webhook.verify_token("synthetic-token", "synthetic-token")
+      :ok
+
+      iex> {:error, error} = ExXendit.Webhook.verify_token("guess", "synthetic-token")
+      iex> error.kind
+      :invalid_token
+
+      iex> {:error, error} = ExXendit.Webhook.verify_token(nil, "synthetic-token")
+      iex> error.kind
+      :invalid_token
+  """
+  @spec verify_token(term(), term()) :: :ok | {:error, Error.t()}
+  def verify_token(received, expected)
+      when is_binary(received) and is_binary(expected) and expected != "" do
+    # Hashing first gives equal lengths, so the comparison leaks neither the
+    # token nor its length.
+    if :crypto.hash_equals(:crypto.hash(:sha256, received), :crypto.hash(:sha256, expected)),
+      do: :ok,
+      else: invalid_token()
+  end
+
+  def verify_token(_received, _expected), do: invalid_token()
+
+  defp invalid_token do
+    {:error,
+     Error.new(:invalid_token, "INVALID_CALLBACK_TOKEN", "callback token missing or wrong")}
+  end
+
+  @doc """
+  Parses a webhook body (the raw JSON string or the decoded map) into an
+  `ExXendit.Webhook.Event`. It does not check the token; use
+  `construct_event/3` for a request from the network. It never raises.
+
+  ## Examples
+
+      iex> body = ~s({"event":"refund.succeeded","business_id":"b-1","created":"2026-12-26T00:00:00Z",
+      ...>   "data":{"refund_id":"rfd-1","payment_id":"py-1","status":"SUCCEEDED","amount":500,"currency":"PHP"}})
+      iex> {:ok, event} = ExXendit.Webhook.parse(body)
+      iex> {event.type, event.id, event.data.amount}
+      {:refund_succeeded, "refund.succeeded:rfd-1:SUCCEEDED", 50000}
+
+      iex> {:error, error} = ExXendit.Webhook.parse(~s({"event":"payment_token.activation","data":{}}))
+      iex> {error.kind, error.code}
+      {:unknown_event, "payment_token.activation"}
+
+      iex> {:error, error} = ExXendit.Webhook.parse("not json")
+      iex> error.kind
+      :invalid_payload
+  """
+  @spec parse(term()) :: {:ok, Event.t()} | {:error, Error.t()}
+  def parse(body), do: parse(body, nil)
+
+  defp parse(body, webhook_id) when is_binary(body) do
+    case Jason.decode(body) do
+      {:ok, decoded} -> parse(decoded, webhook_id)
+      {:error, _error} -> invalid_payload("the body is not JSON")
+    end
+  end
+
+  defp parse(%{"event" => name, "data" => %{} = data} = body, webhook_id) when is_binary(name) do
+    case @events do
+      %{^name => {type, :payment}} ->
+        payment = Payment.from_map(data)
+        {:ok, event(type, name, payment, payment.id, webhook_id, body)}
+
+      %{^name => {type, :refund}} ->
+        refund = Refund.from_map(data)
+        {:ok, event(type, name, refund, refund.id, webhook_id, body)}
+
+      _ ->
+        {:error,
+         %Error{
+           kind: :unknown_event,
+           code: String.slice(name, 0, 100),
+           message: "event type not handled by ex_xendit",
+           raw: body
+         }}
+    end
+  end
+
+  defp parse(_body, _webhook_id), do: invalid_payload("the body is not a Xendit event")
+
+  defp invalid_payload(message),
+    do: {:error, Error.new(:invalid_payload, "INVALID_WEBHOOK_PAYLOAD", message)}
+
+  defp event(type, name, data, object_id, webhook_id, body) do
+    %Event{
+      id: webhook_id || "#{name}:#{object_id}:#{Params.string(data.raw["status"])}",
+      type: type,
+      name: name,
+      data: data,
+      business_id: Params.string(body["business_id"]),
+      created: Params.string(body["created"]),
+      api_version: Params.string(body["api_version"]),
+      raw: body
+    }
+  end
+
+  @doc """
+  Checks the callback token of a webhook request, then parses it.
+
+  `headers` are the request headers as a list of pairs (`conn.req_headers`)
+  or a map; names are matched without regard to case.
+
+  ## Options
+
+    * `:callback_token` - the token to expect. Default:
+      `config :ex_xendit, :callback_token`. With no token configured every
+      request is refused
+    * `:seen?` - a function that takes `event.id` and says whether you have
+      handled it before; then the result is `{:duplicate, event}`
+
+  ## Examples
+
+      iex> body = ~s({"event":"payment.capture","data":{"payment_id":"py-1","status":"SUCCEEDED",
+      ...>   "request_amount":1250,"currency":"PHP"}})
+      iex> headers = [{"x-callback-token", "synthetic-token"}, {"webhook-id", "wh-1"}]
+      iex> {:ok, event} = ExXendit.Webhook.construct_event(body, headers, callback_token: "synthetic-token")
+      iex> {event.id, event.type, event.data.amount}
+      {"wh-1", :payment_capture, 125000}
+      iex> {:duplicate, _event} =
+      ...>   ExXendit.Webhook.construct_event(body, headers,
+      ...>     callback_token: "synthetic-token",
+      ...>     seen?: fn id -> id == "wh-1" end
+      ...>   )
+      iex> {:error, error} = ExXendit.Webhook.construct_event(body, headers, callback_token: "another")
+      iex> error.kind
+      :invalid_token
+  """
+  @spec construct_event(term(), headers() | term(), keyword()) ::
+          {:ok, Event.t()} | {:duplicate, Event.t()} | {:error, Error.t()}
+  def construct_event(body, headers, opts \\ []) do
+    expected =
+      Keyword.get(opts, :callback_token) || Application.get_env(:ex_xendit, :callback_token)
+
+    seen? = Keyword.get(opts, :seen?, fn _id -> false end)
+
+    with :ok <- verify_token(header(headers, "x-callback-token"), expected),
+         {:ok, event} <- parse(body, header(headers, "webhook-id")) do
+      if seen?.(event.id), do: {:duplicate, event}, else: {:ok, event}
+    end
+  end
+
+  defp header(%{} = headers, name), do: headers |> Map.to_list() |> header(name)
+
+  defp header(headers, name) when is_list(headers) do
+    headers = if List.improper?(headers), do: [], else: headers
+
+    Enum.find_value(headers, fn
+      {key, value} when is_binary(key) ->
+        if String.downcase(key) == name, do: header_value(value)
+
+      _other ->
+        nil
+    end)
+  end
+
+  defp header(_headers, _name), do: nil
+
+  defp header_value(value) when is_binary(value) and value != "", do: value
+  defp header_value([value | _rest]), do: header_value(value)
+  defp header_value(_value), do: nil
+end

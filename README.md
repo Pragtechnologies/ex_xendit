@@ -14,7 +14,7 @@ Put this in your `mix.exs` and run `mix deps.get`.
 ```elixir
 def deps do
   [
-    {:ex_xendit, "~> 0.1"}
+    {:ex_xendit, "~> 2.0"}
   ]
 end
 ```
@@ -32,6 +32,62 @@ config :ex_xendit,
   public_key: "REPLACE WITH YOUR PUBLIC KEY"
 ```
 
+The config is the fallback. The Payments API v3 modules also take the key per
+call (`secret_key: "..."`), for applications that hold more than one Xendit
+account.
+
+## Payments API v3 (GCash, Maya)
+
+`ExXendit.PaymentRequest`, `ExXendit.Payment`, `ExXendit.Refund` and
+`ExXendit.Webhook` cover Xendit's current Payments API. They return
+`{:ok, struct}` or `{:error, %ExXendit.Error{}}`, amounts are integers in minor
+units (centavos for PHP), and every write takes an idempotency key.
+
+```elixir
+{:ok, payment} =
+  ExXendit.PaymentRequest.create(
+    %{
+      reference_id: "order-1001",
+      country: "PH",
+      currency: "PHP",
+      amount: 125_000,
+      channel_code: "GCASH",
+      channel_properties: %{
+        success_return_url: "https://example.com/pay/success",
+        failure_return_url: "https://example.com/pay/failure",
+        cancel_return_url: "https://example.com/pay/cancel"
+      }
+    },
+    "order-1001-attempt-1"
+  )
+
+ExXendit.Payment.redirect_url(payment)
+#=> the URL to send the customer to
+
+# Later, in your webhook controller:
+case ExXendit.Webhook.construct_event(params, conn.req_headers, callback_token: token) do
+  {:ok, %{type: :payment_capture, data: %ExXendit.Payment{} = paid}} ->
+    # Read it again from Xendit before you deliver, then refund if needed:
+    {:ok, %{status: :succeeded}} = ExXendit.Payment.get(paid.id)
+
+    ExXendit.Refund.create(
+      %{payment_id: paid.id, reference_id: "refund-1001", reason: "REQUESTED_BY_CUSTOMER"},
+      "refund-1001"
+    )
+
+  {:error, %ExXendit.Error{kind: :invalid_token}} ->
+    # not from Xendit
+    :refuse
+end
+```
+
+Xendit does not sign webhooks: the token in `x-callback-token` is the only
+check, so always read the payment again. Xendit also does not deduplicate
+payment requests on the idempotency key; see `ExXendit.Client`.
+
+The older modules (`ExXendit.EWallet`, `ExXendit.CreditCard` and the others)
+call Xendit's legacy APIs and are unchanged.
+
 ## Developers
 
 To contribute to this project:
@@ -46,6 +102,12 @@ Before you submit pull request:
 - Run `mix coveralls`. Be sure coverage is at 100%
 - Run `mix credo`. Be sure everything is clean.
 - Run `mix dialyzer`. Be sure everything is good.
+- Or run all three with `mix check`.
+
+Tests replay recorded cassettes and never reach Xendit. To record a new
+cassette, put a test-mode key in `config.secret.exs` and run one test file with
+`XENDIT_RECORD=1`. The Authorization header is removed from every recording,
+and `test/ex_xendit/cassette_secrets_test.exs` fails if a cassette holds a key.
 
 
 ## License 

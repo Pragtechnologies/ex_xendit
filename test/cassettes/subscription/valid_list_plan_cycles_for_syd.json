@@ -6,7 +6,7 @@
       "url": "https://api.xendit.co/recurring/plans/repl_197999e5-c9c8-4594-986d-518c023fbca6/cycles?limit=2",
       "headers": {
         "accept-encoding": "gzip",
-        "authorization": "Basic eG5kX2RldmVsb3BtZW50X3JpdkNCemY5SFl4OFU5ZzM2NEh2cVR0OHFLQVBERFI3UVlGZTdwQlBsOGxlZjhoQ0t0QlBYbng3QzFLVTQzOg==",
+        "authorization": "***",
         "content-type": "application/json",
         "user-agent": "req/0.4.5"
       },
